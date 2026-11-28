@@ -1,0 +1,38 @@
+<div class="expense-detail-container">
+  <h2>Expense Details</h2>
+
+  @if (isLoading) {
+    <p>Loading expense details...</p>
+  } @else if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  } @else if (expense) {
+    <div class="expense-card">
+      <div class="detail-row">
+        <span>Description</span>
+        <strong>{{ expense.description }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Amount</span>
+        <strong>{{ expense.amount | currency }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Category ID</span>
+        <strong>{{ expense.categoryId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Date</span>
+        <strong>{{ expense.date | date: 'longDate' }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Expense ID</span>
+        <strong>{{ expense._id }}</strong>
+      </div>
+    </div>
+  }
+
+  <a routerLink="/expenses" class="back-link">Back to Expenses</a>
+</div>
