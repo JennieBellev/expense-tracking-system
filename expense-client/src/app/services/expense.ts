@@ -1,6 +1,6 @@
 /**
  * Title: expense.ts
- * Author: Marcellino Modesto, Jennifer Snyder
+ * Author: Marcellino Modesto, Leslie Espino, Jennifer Snyder
  * Date: 11/28/2026
  * Description: Handles HTTP requests related to expenses by communicating with the Express backend API.
  */
@@ -12,6 +12,20 @@ import { Observable } from 'rxjs';
 import { Expense as ExpenseModel } from '../models/expense-model';
 import { ExpenseSummary } from '../models/expense-summary';
 
+export interface CreateExpense {
+  userId: number;
+  categoryId: number;
+  amount: number;
+  description: string;
+  date: string;
+}
+
+export interface CreatedExpense extends CreateExpense {
+  _id: string;
+  dateCreated: string;
+  dateModified: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -22,25 +36,32 @@ export class Expense {
   constructor(private http: HttpClient) {}
 
   /*
+   * Sprint 1 - Student C (Jennifer Snyder)
    * Retrieves all expenses from the backend API.
-   * @returns An observable containing an array of expense records.
    */
   getExpenses(): Observable<ExpenseModel[]> {
     return this.http.get<ExpenseModel[]>(this.apiUrl);
   }
 
   /*
+   * Sprint 1 - Student A (Leslie Espino)
+   * Sends a request to create a new expense.
+   */
+  createExpense(expense: CreateExpense): Observable<CreatedExpense> {
+    return this.http.post<CreatedExpense>(this.apiUrl, expense);
+  }
+
+  /*
+   * Sprint 1 - Student B (Marcellino Modesto)
    * Retrieves expense totals grouped by category.
-   * Returns an observable containing the expense summary records.
    */
   getExpenseSummary(): Observable<ExpenseSummary[]> {
     return this.http.get<ExpenseSummary[]>(`${this.apiUrl}/summary`);
   }
 
   /*
+   * Sprint 1 - Student B (Marcellino Modesto)
    * Retrieves an individual expense using its unique ID.
-   * @param id - The ID of the expense to retrieve.
-   * @returns An observable containing the requested expense.
    */
   getExpenseById(id: string): Observable<ExpenseModel> {
     return this.http.get<ExpenseModel>(`${this.apiUrl}/${id}`);

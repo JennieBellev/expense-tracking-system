@@ -1,8 +1,8 @@
 /**
  * Title: index.js
- * Author: Marcellino Modesto, Jennifer Snyder
+ * Author: Marcellino Modesto, Leslie Espino, Jennifer Snyder
  * Date: 11/28/2026
- * Description: Handles expense API requests (list all, summary, and read by ID).
+ * Description: Handles expense API requests (list all, create, summary, and read by ID).
  */
 
 "use strict";
@@ -11,6 +11,10 @@ const express = require("express");
 const { mongo } = require("../../utils/mongo");
 const { ObjectId } = require("mongodb");
 const router = express.Router();
+
+// ==================================================
+// Sprint 1 - Student C - Jennifer Snyder
+// ==================================================
 
 // GET /api/expenses
 // Retrieves all expenses from the Expenses collection.
@@ -25,6 +29,90 @@ router.get("/", async (req, res, next) => {
     next(err);
   }
 });
+
+// ==================================================
+// Sprint 1 - Student A - Leslie Espino
+// ==================================================
+
+/**
+ * Author: Leslie Espino
+ * Date: 11/26/2026
+ * Task: Create Expense
+ * Description: Validates expense information, verifies the
+ * user and category, and creates a new expense in MongoDB.
+ */
+
+// POST /api/expenses
+router.post("/", async (req, res, next) => {
+  const { userId, categoryId, amount, description, date } = req.body || {};
+
+  // Validate expense information.
+  if (
+    !Number.isInteger(userId) ||
+    !Number.isInteger(categoryId) ||
+    typeof amount !== "number" ||
+    !Number.isFinite(amount) ||
+    amount <= 0 ||
+    typeof description !== "string" ||
+    !description.trim() ||
+    typeof date !== "string" ||
+    isNaN(Date.parse(date))
+  ) {
+    return res.status(400).json({
+      message: "Valid expense information is required.",
+    });
+  }
+
+  await mongo(async (db) => {
+    // Verify that the user exists.
+    const user = await db.collection("Users").findOne({
+      userId: userId,
+    });
+
+    if (!user) {
+      return res.status(400).json({
+        message: "User not found.",
+      });
+    }
+
+    // Verify that the category belongs to the user.
+    const category = await db.collection("Categories").findOne({
+      categoryId: categoryId,
+      userId: userId,
+    });
+
+    if (!category) {
+      return res.status(400).json({
+        message: "Invalid category for this user.",
+      });
+    }
+
+    const now = new Date();
+
+    // Create the expense record.
+    const expense = {
+      userId: userId,
+      categoryId: categoryId,
+      amount: amount,
+      description: description.trim(),
+      date: new Date(date),
+      dateCreated: now,
+      dateModified: now,
+    };
+
+    // Insert the expense into the database.
+    const result = await db.collection("Expenses").insertOne(expense);
+
+    res.status(201).json({
+      ...expense,
+      _id: result.insertedId,
+    });
+  }, next);
+});
+
+// ==================================================
+// Sprint 1 - Student B - Marcellino Modesto
+// ==================================================
 
 // GET /api/expenses/summary
 // Calculates the total expenses for each category.
