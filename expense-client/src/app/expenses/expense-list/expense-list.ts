@@ -1,9 +1,51 @@
-import { Component } from '@angular/core';
+/**
+ * Title: expense-list.ts
+ * Author: Jennifer Snyder
+ * Date: 11/28/2026
+ * Description: Expense List Component that retrieves and displays all expenses.
+ */
+
+import { Component, OnInit } from '@angular/core';
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+
+import { Expense as ExpenseModel } from '../../models/expense-model';
+import { Expense as ExpenseService } from '../../services/expense';
 
 @Component({
   selector: 'app-expense-list',
-  imports: [],
+  imports: [CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './expense-list.html',
   styleUrl: './expense-list.css',
 })
-export class ExpenseList {}
+export class ExpenseList implements OnInit {
+  expenses: ExpenseModel[] = []; // Stores all retrieved expenses
+  isLoading = true;              // Tracks whether the API request is in progress
+  errorMessage = '';             // Stores an error message if retrieval fails
+
+  constructor(private expenseService: ExpenseService) {}
+
+  ngOnInit(): void {
+    this.loadExpenses();
+  }
+
+  /**
+   * Requests all expenses from ExpenseService and updates component state.
+   */
+  loadExpenses(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.expenseService.getExpenses().subscribe({
+      next: (data) => {
+        this.expenses = data;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Error retrieving expenses:', err);
+        this.errorMessage = 'Unable to load expenses. Please try again later.';
+        this.isLoading = false;
+      },
+    });
+  }
+}

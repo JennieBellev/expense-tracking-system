@@ -1,7 +1,8 @@
 /**
  * Title: index.js
- * Author: Marcellino Modesto
- * Description: Handles expense summary API requests.
+ * Author: Marcellino Modesto, Jennifer Snyder
+ * Date: 11/28/2026
+ * Description: Handles expense API requests (list all, summary, and read by ID).
  */
 
 "use strict";
@@ -10,6 +11,20 @@ const express = require("express");
 const { mongo } = require("../../utils/mongo");
 const { ObjectId } = require("mongodb");
 const router = express.Router();
+
+// GET /api/expenses
+// Retrieves all expenses from the Expenses collection.
+router.get("/", async (req, res, next) => {
+  try {
+    await mongo(async (db) => {
+      const expenses = await db.collection("Expenses").find({}).toArray();
+      res.status(200).json(expenses);
+    }, next);
+  } catch (err) {
+    console.error("Error retrieving expenses:", err);
+    next(err);
+  }
+});
 
 // GET /api/expenses/summary
 // Calculates the total expenses for each category.

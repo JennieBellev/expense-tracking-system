@@ -1,1 +1,48 @@
-<p>expense-list works!</p>
+<!--
+  Title: expense-list.html
+  Author: Jennifer Snyder
+  Date: 11/28/2026
+  Description: Template displaying the list of all recorded expenses.
+-->
+
+<div class="expense-list-container">
+  <div class="list-header">
+    <h2>Expenses</h2>
+    <a routerLink="/expenses/new" class="add-button">Add Expense</a>
+  </div>
+
+  @if (isLoading) {
+  <p class="status-message">Loading expenses...</p>
+  } @else if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+  } @else if (expenses.length === 0) {
+  <p class="status-message">No expenses found.</p>
+  } @else {
+  <div class="table-card">
+    <table class="expense-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (expense of expenses; track expense._id) {
+        <tr>
+          <td>{{ expense.date | date: 'MM/dd/yyyy' }}</td>
+          <td>{{ expense.description }}</td>
+          <td>{{ expense.categoryId }}</td>
+          <td>{{ expense.amount | currency: 'USD' }}</td>
+          <td>
+            <a [routerLink]="['/expenses', expense._id]" class="detail-link">View</a>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>
