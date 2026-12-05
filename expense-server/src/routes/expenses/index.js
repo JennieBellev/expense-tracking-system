@@ -183,4 +183,34 @@ router.get("/:id", async (req, res, next) => {
   }, next);
 });
 
+// ==================================================
+// Sprint 2 - Student B - Marcellino Modesto
+// ==================================================
+
+// DELETE an expense by ID
+router.delete("/:id", async (req, res, next) => {
+  try {
+    // Get ID from Expenses database
+    const { id } = req.params;
+
+    await mongo(async (db) => {
+      const result = await db.collection("Expenses").deleteOne({
+        _id: id,
+      });
+      if (result.deletedCount === 0) {
+        return res.status(404).send({
+          message: "Expense not found",
+        });
+      }
+      res.send({
+        message: "Expense successfully deleted",
+        id: id,
+      });
+    }, next);
+  } catch (err) {
+    console.error(err);
+    next(err);
+  }
+});
+
 module.exports = router;

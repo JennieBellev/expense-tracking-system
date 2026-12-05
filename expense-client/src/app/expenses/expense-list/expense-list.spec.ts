@@ -19,6 +19,7 @@ describe('ExpenseList', () => {
 
   let expenseService: {
     getExpenses: ReturnType<typeof vi.fn>;
+    deleteExpense: ReturnType<typeof vi.fn>;
   };
 
   const mockExpenses = [
@@ -43,6 +44,7 @@ describe('ExpenseList', () => {
   beforeEach(async () => {
     expenseService = {
       getExpenses: vi.fn().mockReturnValue(of([])),
+      deleteExpense: vi.fn(),
     };
 
     await TestBed.configureTestingModule({
@@ -89,9 +91,7 @@ describe('ExpenseList', () => {
 
     fixture.detectChanges();
 
-    expect(component.errorMessage).toBe(
-      'Unable to load expenses. Please try again later.',
-    );
+    expect(component.errorMessage).toBe('Unable to load expenses. Please try again later.');
     expect(component.isLoading).toBe(false);
     expect(consoleSpy).toHaveBeenCalled();
 
@@ -101,5 +101,50 @@ describe('ExpenseList', () => {
     );
 
     consoleSpy.mockRestore();
+  });
+
+  // Unit Test 4: Successfully deletes an expense and reloads the list
+  it('should delete an expense and reload the expense list', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    
+    expenseService.deleteExpense.mockReturnValue(of({}));
+    expenseService.getExpenses.mockReturnValue(of(mockExpenses));
+
+    component.deleteExpense('1');
+
+    expect(expenseService.deleteExpense).toHaveBeenCalledWith('1');
+    expect(expenseService.getExpenses).toHaveBeenCalled();
+    expect(component.expenses).toEqual(mockExpenses);
+  });
+
+  // Unit Test 5: Does not delete an expense when the user cancels
+  it('should not delete an expense when confirmation is cancelled', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
+
+    component.deleteExpense('1');
+
+    expect(confirmSpy).toHaveBeenCalled();
+    expect(expenseService.deleteExpense).not.toHaveBeenCalled();
+
+    confirmSpy.mockRestore();
+  });
+
+  // Unit Test 6: Displays an error when deleting an expense fails
+  it('should display an error message when deleting an expense fails', () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+
+    expenseService.deleteExpense.mockReturnValue(
+      throwError(() => new Error('Database unavailable')),
+    );
+
+    component.deleteExpense('1');
+
+    expect(expenseService.deleteExpense).toHaveBeenCalledWith('1');
+    expect(component.errorMessage).toBe('Unable to delete expense. Please try again.');
+    expect(consoleSpy).toHaveBeenCalled();
+
+    consoleSpy.mockRestore();
+    vi.restoreAllMocks();
   });
 });

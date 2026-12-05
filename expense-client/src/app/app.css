@@ -1,0 +1,70 @@
+/* Main application container */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Application header */
+.app-header {
+  background-color: #12283d;
+  border: 1px solid #333;
+  padding: 12px 20px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #fff;
+}
+
+/* Main layout */
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 53px);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 150px;
+  flex-shrink: 0;
+  background-color: #f1f1f1;
+  border-right: 1px solid #ccc;
+  padding: 15px 10px;
+  background-color: #12283d;
+}
+
+/* Navigation links */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Individual links */
+.sidebar-nav a {
+  display: block;
+  padding: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+/* Selected navigation link */
+.sidebar-nav a.active {
+  background-color: #1976d2;
+  color: white;
+}
+
+/* Hover effect */
+.sidebar-nav a:not(.active):hover {
+  background-color: #1976d2;
+}
+
+/* Page content */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+}

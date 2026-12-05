@@ -66,4 +66,12 @@ export class Expense {
   getExpenseById(id: string): Observable<ExpenseModel> {
     return this.http.get<ExpenseModel>(`${this.apiUrl}/${id}`);
   }
+
+  /*
+   * Sprint 2 - Student B (Marcellino Modesto)
+   * Deletes an individual expense using its unique ID.
+   */
+  deleteExpense(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }

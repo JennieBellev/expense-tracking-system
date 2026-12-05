@@ -158,3 +158,65 @@ describe("GET /api/expenses/summary", () => {
     });
   });
 });
+
+describe("DELETE /api/expenses/:id", () => {
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it("should return a 200 status when an expense is deleted successfully", async () => {
+    const expenseId = "650c1f1e1c9d440000a1b1c1";
+
+    mongo.mockImplementation(async (operations, next) => {
+      const db = {
+        collection: jest.fn().mockReturnValue({
+          deleteOne: jest.fn().mockResolvedValue({ deletedCount: 1 }),
+        }),
+      };
+      await operations(db);
+    });
+
+    const response = await request(app).delete(`/api/expenses/${expenseId}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({
+      id: expenseId,
+      message: "Expense successfully deleted",
+    });
+  });
+
+  it("should return a 404 status is the expense id is not found", async () => {
+    const expenseId = "nonexistent123";
+
+    mongo.mockImplementation(async (operations, next) => {
+      const db = {
+        collection: jest.fn().mockReturnValue({
+          deleteOne: jest.fn().mockResolvedValue({ deletedCount: 0 }),
+        }),
+      };
+      await operations(db);
+    });
+
+    const response = await request(app).delete(`/api/expenses/${expenseId}`);
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({
+      message: "Expense not found",
+    });
+  });
+
+  it("should return a 500 status when the database query fails", async () => {
+    mongo.mockImplementation(async (operations, next) => {
+      const error = new Error("Database unavailable");
+      next(error);
+    });
+
+    const response = await request(app).delete("/api/expenses/650c1f1e1c9d440000a1b1c1");
+
+    expect(response.status).toBe(500);
+
+    expect(response.body).toEqual({
+      message: "Database unavailable",
+    });
+  });
+});

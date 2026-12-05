@@ -12,37 +12,40 @@
   </div>
 
   @if (isLoading) {
-  <p class="status-message">Loading expenses...</p>
+    <p class="status-message">Loading expenses...</p>
   } @else if (errorMessage) {
-  <p class="error-message">{{ errorMessage }}</p>
+    <p class="error-message">{{ errorMessage }}</p>
   } @else if (expenses.length === 0) {
-  <p class="status-message">No expenses found.</p>
+    <p class="status-message">No expenses found.</p>
   } @else {
-  <div class="table-card">
-    <table class="expense-table">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Description</th>
-          <th>Category</th>
-          <th>Amount</th>
-          <th>Details</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (expense of expenses; track expense._id) {
-        <tr>
-          <td>{{ expense.date | date: 'MM/dd/yyyy' }}</td>
-          <td>{{ expense.description }}</td>
-          <td>{{ expense.categoryId }}</td>
-          <td>{{ expense.amount | currency: 'USD' }}</td>
-          <td>
-            <a [routerLink]="['/expenses', expense._id]" class="detail-link">View</a>
-          </td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+    <div class="table-card">
+      <table class="expense-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (expense of expenses; track expense._id) {
+            <tr>
+              <td>{{ expense.date | date: 'MM/dd/yyyy' }}</td>
+              <td>{{ expense.description }}</td>
+              <td>{{ expense.categoryId }}</td>
+              <td>{{ expense.amount | currency: 'USD' }}</td>
+              <td>
+                <a [routerLink]="['/expenses', expense._id]" class="detail-link">View</a>
+                <button type="button" class="delete-button" (click)="deleteExpense(expense._id)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   }
 </div>
