@@ -106,7 +106,7 @@ describe('ExpenseList', () => {
   // Unit Test 4: Successfully deletes an expense and reloads the list
   it('should delete an expense and reload the expense list', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
-    
+
     expenseService.deleteExpense.mockReturnValue(of({}));
     expenseService.getExpenses.mockReturnValue(of(mockExpenses));
 

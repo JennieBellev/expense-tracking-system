@@ -3,6 +3,10 @@
   Author: Jennifer Snyder
   Date: 11/28/2026
   Description: Template displaying the list of all recorded expenses.
+
+  Sprint 2:
+  Leslie Espino - Added Edit functionality.
+  Marcellino Modesto - Added Delete functionality.
 -->
 
 <div class="expense-list-container">
@@ -37,8 +41,28 @@
               <td>{{ expense.categoryId }}</td>
               <td>{{ expense.amount | currency: 'USD' }}</td>
               <td>
-                <a [routerLink]="['/expenses', expense._id]" class="detail-link">View</a>
-                <button type="button" class="delete-button" (click)="deleteExpense(expense._id)">
+                <a
+                  [routerLink]="['/expenses', expense._id]"
+                  class="detail-link"
+                >
+                  View
+                </a>
+
+                <!-- Sprint 2 - Update Expense (Leslie Espino) -->
+                <a
+                  [routerLink]="['/expenses', expense._id, 'edit']"
+                  class="detail-link"
+                  style="margin-left: 12px;"
+                >
+                  Edit
+                </a>
+
+                <!-- Sprint 2 - Delete Expense (Marcellino Modesto) -->
+                <button
+                  type="button"
+                  class="delete-button"
+                  (click)="deleteExpense(expense._id)"
+                >
                   Delete
                 </button>
               </td>

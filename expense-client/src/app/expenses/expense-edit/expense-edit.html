@@ -1,0 +1,126 @@
+<!--
+  Title: expense-edit.html
+  Author: Leslie Espino
+  Date: 12/03/2026
+  Sprint 2
+  Task: Update Expense
+  Description: Displays the existing expense information
+  and allows the user to make and save changes.
+-->
+
+<div class="expense-container">
+  <h1>Update Expense</h1>
+
+  <!-- Loading Message -->
+  @if (isLoading) {
+    <p role="status">Loading expense...</p>
+  }
+
+  @if (expenseLoaded) {
+    <form [formGroup]="expenseForm" (ngSubmit)="onSubmit()">
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <input
+          id="description"
+          type="text"
+          formControlName="description"
+        />
+      </div>
+
+      <!-- Amount -->
+      <div class="form-group">
+        <label for="amount">Amount *</label>
+
+        <div class="amount-input">
+          <span class="currency-symbol">$</span>
+          <input
+            id="amount"
+            type="number"
+            formControlName="amount"
+            min="0.01"
+            step="0.01"
+            placeholder="0.00"
+          />
+        </div>
+      </div>
+
+      <!-- Date -->
+      <div class="form-group">
+        <label for="date">Date *</label>
+        <input
+          id="date"
+          type="date"
+          formControlName="date"
+        />
+      </div>
+
+      <!-- Category -->
+      <div class="form-group">
+        <label for="categoryId">Category *</label>
+
+        <select
+          id="categoryId"
+          formControlName="categoryId"
+        >
+          <option [ngValue]="0" disabled>
+            Select a category
+          </option>
+
+          @for (category of categories; track category.categoryId) {
+            <option [ngValue]="category.categoryId">
+              {{ category.name }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <!-- Form Buttons -->
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="save-button"
+          [disabled]="isSubmitting"
+        >
+          {{ isSubmitting ? 'Saving...' : 'Save Changes' }}
+        </button>
+
+        <button
+          type="button"
+          class="cancel-button"
+          [disabled]="isSubmitting"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  }
+
+  <!-- Success Message -->
+  @if (successMessage) {
+    <p class="success-message" role="status">
+      {{ successMessage }}
+    </p>
+  }
+
+  <!-- Error Message -->
+  @if (errorMessage) {
+    <p class="error-message" role="alert">
+      {{ errorMessage }}
+    </p>
+  }
+
+  <!-- Return Button if Expense Cannot Be Loaded -->
+  @if (!isLoading && !expenseLoaded) {
+    <button
+      type="button"
+      class="cancel-button"
+      (click)="onCancel()"
+    >
+      Back to Expenses
+    </button>
+  }
+</div>

@@ -1,5 +1,5 @@
-import { provideRouter } from '@angular/router'; // This import is necessary for the router to work in the test environment- added by Jennie Snyder
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router'; // This import is necessary for the router to work in the test environment- added by Jennie Snyder
 import { App } from './app';
 
 describe('App', () => {

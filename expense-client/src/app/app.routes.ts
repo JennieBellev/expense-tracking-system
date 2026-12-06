@@ -4,6 +4,7 @@ import { CategoryList } from './categories/category-list/category-list';
 import { ExpenseDetail } from './expenses/expense-detail/expense-detail';
 import { ExpenseForm } from './expenses/expense-form/expense-form';
 import { ExpenseList } from './expenses/expense-list/expense-list';
+import { ExpenseEdit } from './expenses/expense-edit/expense-edit';
 import { ExpenseSearch } from './expenses/expense-search/expense-search'; // added by Jennie Snyder
 import { Summary } from './summary/summary';
 
@@ -21,10 +22,15 @@ export const routes: Routes = [
     path: 'expenses/new',
     component: ExpenseForm
   },
+  // Sprint 2 - Student C (Jennifer Snyder) - placed above expenses/:id - added by Jennie Snyder
   {
-    // Placed above expenses/:id so Angular does not treat "search" as an ID - added by Jennie Snyder
     path: 'expenses/search',
     component: ExpenseSearch
+  },
+  // Sprint 2 - Student A (Leslie Espino)
+  {
+    path: 'expenses/:id/edit',
+    component: ExpenseEdit
   },
   {
     path: 'expenses/:id',

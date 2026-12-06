@@ -86,6 +86,17 @@ export class Expense {
   }
 
   /*
+   * Sprint 2 - Student A (Leslie Espino)
+   * Sends a request to update an existing expense.
+   */
+  updateExpense(id: string, expense: CreateExpense): Observable<CreatedExpense> {
+    return this.http.put<CreatedExpense>(
+      `${this.apiUrl}/${id}`,
+      expense
+    );
+  }
+
+  /*
    * Sprint 2 - Student B (Marcellino Modesto)
    * Deletes an individual expense using its unique ID.
    */
