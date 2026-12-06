@@ -329,7 +329,7 @@ router.put("/:id", async (req, res, next) => {
     // Update the existing expense.
     const result = await expenses.updateOne(
       { _id: existingExpense._id, userId: userId },
-      { $set: updatedExpense }
+      { $set: updatedExpense },
     );
 
     if (result.matchedCount === 0) {
@@ -356,9 +356,11 @@ router.delete("/:id", async (req, res, next) => {
     const { id } = req.params;
 
     await mongo(async (db) => {
-      const result = await db.collection("Expenses").deleteOne({
-        _id: id,
-      });
+      const filter = ObjectId.isValid(id)
+        ? { _id: { $in: [id, new ObjectId(id)] } }
+        : { _id: id };
+
+      const result = await db.collection("Expenses").deleteOne(filter);
 
       if (result.deletedCount === 0) {
         return res.status(404).send({
