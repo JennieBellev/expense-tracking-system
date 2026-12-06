@@ -1,12 +1,12 @@
 /**
  * Title: expense.ts
  * Author: Marcellino Modesto, Leslie Espino, Jennifer Snyder
- * Date: 11/28/2026
+ * Date: 12/05/2026
  * Description: Handles HTTP requests related to expenses by communicating with the Express backend API.
  */
 
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http'; // Added HttpParams for search query parameters - added by Jennie Snyder
 import { Observable } from 'rxjs';
 
 import { Expense as ExpenseModel } from '../models/expense-model';
@@ -41,6 +41,24 @@ export class Expense {
    */
   getExpenses(): Observable<ExpenseModel[]> {
     return this.http.get<ExpenseModel[]>(this.apiUrl);
+  }
+
+  /*
+   * Sprint 2 - Student C (Jennifer Snyder)
+   * Searches expenses by description keyword and/or category ID - added by Jennie Snyder
+   */
+  searchExpenses(query: string = '', categoryId?: number | null): Observable<ExpenseModel[]> {
+    let params = new HttpParams();
+
+    if (query.trim()) {
+      params = params.set('q', query.trim());
+    }
+
+    if (categoryId !== undefined && categoryId !== null && !Number.isNaN(categoryId)) {
+      params = params.set('categoryId', categoryId.toString());
+    }
+
+    return this.http.get<ExpenseModel[]>(`${this.apiUrl}/search`, { params });
   }
 
   /*

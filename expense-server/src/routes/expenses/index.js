@@ -30,6 +30,38 @@ router.get("/", async (req, res, next) => {
   }
 });
 
+// Sprint 2 - Student C - Jennifer Snyder
+// GET /api/expenses/search - added by Jennie Snyder
+router.get("/search", async (req, res, next) => {
+  try {
+    const { q, categoryId } = req.query;
+    const filter = {};
+
+    if (typeof q === "string" && q.trim().length > 0) {
+      const escapedQuery = q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      filter.description = { $regex: escapedQuery, $options: "i" };
+    }
+
+    if (categoryId !== undefined && String(categoryId).trim() !== "") {
+      const parsedCategoryId = Number(categoryId);
+      if (!Number.isInteger(parsedCategoryId)) {
+        return res.status(400).json({
+          message: "Invalid categoryId. Must be a whole number.",
+        });
+      }
+      filter.categoryId = parsedCategoryId;
+    }
+
+    await mongo(async (db) => {
+      const expenses = await db.collection("Expenses").find(filter).toArray();
+      res.status(200).json(expenses);
+    }, next);
+  } catch (err) {
+    console.error("Error searching expenses:", err);
+    next(err);
+  }
+});
+
 // ==================================================
 // Sprint 1 - Student A - Leslie Espino
 // ==================================================
