@@ -3,9 +3,14 @@
  * Author: Jennifer Snyder
  * Date: 11/28/2026
  * Description: Expense List Component that retrieves and displays all expenses.
+ *
+ * Modified by: Leslie Espino
+ * Date: 12/03/2026
+ * Sprint 2: Added change detection to refresh the expense list
+ * after receiving the API response.
  */
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -23,7 +28,10 @@ export class ExpenseList implements OnInit {
   isLoading = true;              // Tracks whether the API request is in progress
   errorMessage = '';             // Stores an error message if retrieval fails
 
-  constructor(private expenseService: ExpenseService) {}
+  constructor(
+    private expenseService: ExpenseService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.loadExpenses();
@@ -40,11 +48,13 @@ export class ExpenseList implements OnInit {
       next: (data) => {
         this.expenses = data;
         this.isLoading = false;
+        this.cdr.markForCheck();
       },
       error: (err) => {
         console.error('Error retrieving expenses:', err);
         this.errorMessage = 'Unable to load expenses. Please try again later.';
         this.isLoading = false;
+        this.cdr.markForCheck();
       },
     });
   }

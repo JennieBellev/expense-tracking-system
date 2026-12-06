@@ -63,7 +63,18 @@ export class Expense {
    * Sprint 1 - Student B (Marcellino Modesto)
    * Retrieves an individual expense using its unique ID.
    */
-  getExpenseById(id: string): Observable<ExpenseModel> {
+    getExpenseById(id: string): Observable<ExpenseModel> {
     return this.http.get<ExpenseModel>(`${this.apiUrl}/${id}`);
+  }
+
+  /*
+   * Sprint 2 - Student A (Leslie Espino)
+   * Sends a request to update an existing expense.
+   */
+  updateExpense(id: string, expense: CreateExpense): Observable<CreatedExpense> {
+    return this.http.put<CreatedExpense>(
+      `${this.apiUrl}/${id}`,
+      expense
+    );
   }
 }

@@ -37,8 +37,17 @@
           <td>{{ expense.categoryId }}</td>
           <td>{{ expense.amount | currency: 'USD' }}</td>
           <td>
-            <a [routerLink]="['/expenses', expense._id]" class="detail-link">View</a>
-          </td>
+  <a [routerLink]="['/expenses', expense._id]" class="detail-link">View</a>
+
+  <!-- Sprint 2 - Update Expense (Leslie Espino) -->
+  <a
+    [routerLink]="['/expenses', expense._id, 'edit']"
+    class="detail-link"
+    style="margin-left: 12px;"
+  >
+    Edit
+  </a>
+</td>
         </tr>
         }
       </tbody>
