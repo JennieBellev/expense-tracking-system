@@ -25,8 +25,8 @@ import { Expense as ExpenseService } from '../../services/expense';
 })
 export class ExpenseList implements OnInit {
   expenses: ExpenseModel[] = []; // Stores all retrieved expenses
-  isLoading = true;              // Tracks whether the API request is in progress
-  errorMessage = '';             // Stores an error message if retrieval fails
+  isLoading = true; // Tracks whether the API request is in progress
+  errorMessage = ''; // Stores an error message if retrieval fails
 
   constructor(
     private expenseService: ExpenseService,
@@ -57,5 +57,23 @@ export class ExpenseList implements OnInit {
         this.cdr.markForCheck();
       },
     });
+  }
+
+   /*
+   * Sprint 2 - Student B (Marcellino Modesto)
+   * Deletes an individual expense using its unique ID.
+   */
+  deleteExpense(id: string): void {
+    if (confirm(`Are you sure you want to delete expense ${id}?`)) {
+      this.expenseService.deleteExpense(id).subscribe({
+  next: () => {
+    this.loadExpenses();
+  },
+  error: (err) => {
+    console.error('Error deleting expense:', err);
+    this.errorMessage = 'Unable to delete expense. Please try again.';
+  },
+});
+    }
   }
 }

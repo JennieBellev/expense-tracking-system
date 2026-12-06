@@ -2,7 +2,8 @@
  * Title: index.js
  * Author: Marcellino Modesto, Leslie Espino, Jennifer Snyder
  * Date: 11/28/2026
- * Description: Handles expense API requests (list all, create, summary, and read by ID).
+ * Description: Handles expense API requests
+ * (list all, create, summary, read by ID, update, and delete).
  */
 
 "use strict";
@@ -160,7 +161,7 @@ router.get("/summary", async (req, res, next) => {
 
 // GET /api/expenses/:id
 router.get("/:id", async (req, res, next) => {
-  // Get the expense ID from the URL
+  // Get the expense ID from the URL.
   const expenseId = req.params.id;
 
   if (!expenseId || expenseId.trim().length === 0) {
@@ -171,14 +172,15 @@ router.get("/:id", async (req, res, next) => {
 
   await mongo(async (db) => {
     // Modified by Leslie Espino - 12/03/2026
-// Sprint 2: Support both string IDs and MongoDB ObjectIds.
-const id = expenseId.trim();
+    // Sprint 2: Support both string IDs and MongoDB ObjectIds.
+    const id = expenseId.trim();
 
-const filter = ObjectId.isValid(id)
-  ? { _id: { $in: [id, new ObjectId(id)] } }
-  : { _id: id };
+    const filter = ObjectId.isValid(id)
+      ? { _id: { $in: [id, new ObjectId(id)] } }
+      : { _id: id };
 
-const expense = await db.collection("Expenses").findOne(filter);
+    const expense = await db.collection("Expenses").findOne(filter);
+
     if (expense === null) {
       return res.status(404).json({
         message: "Expense not found",
@@ -280,17 +282,17 @@ router.put("/:id", async (req, res, next) => {
     }
 
     // Prepare the updated expense information.
-// Update all date fields as required by the project specifications.
-const now = new Date();
+    // Update all date fields as required by the project specifications.
+    const now = new Date();
 
-const updatedExpense = {
-  categoryId: categoryId,
-  amount: amount,
-  description: description.trim(),
-  date: new Date(date),
-  dateCreated: now,
-  dateModified: now,
-};
+    const updatedExpense = {
+      categoryId: categoryId,
+      amount: amount,
+      description: description.trim(),
+      date: new Date(date),
+      dateCreated: now,
+      dateModified: now,
+    };
 
     // Update the existing expense.
     const result = await expenses.updateOne(
@@ -311,5 +313,36 @@ const updatedExpense = {
   }, next);
 });
 
-module.exports = router;
+// ==================================================
+// Sprint 2 - Student B - Marcellino Modesto
+// ==================================================
 
+// DELETE an expense by ID
+router.delete("/:id", async (req, res, next) => {
+  try {
+    // Get ID from Expenses database
+    const { id } = req.params;
+
+    await mongo(async (db) => {
+      const result = await db.collection("Expenses").deleteOne({
+        _id: id,
+      });
+
+      if (result.deletedCount === 0) {
+        return res.status(404).send({
+          message: "Expense not found",
+        });
+      }
+
+      res.send({
+        message: "Expense successfully deleted",
+        id: id,
+      });
+    }, next);
+  } catch (err) {
+    console.error(err);
+    next(err);
+  }
+});
+
+module.exports = router;

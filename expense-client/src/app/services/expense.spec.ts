@@ -6,10 +6,7 @@
 
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import {
-  HttpTestingController,
-  provideHttpClientTesting,
-} from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 
@@ -40,11 +37,7 @@ describe('Expense', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [
-        Expense,
-        provideHttpClient(),
-        provideHttpClientTesting(),
-      ],
+      providers: [Expense, provideHttpClient(), provideHttpClientTesting()],
     });
 
     service = TestBed.inject(Expense);
@@ -60,9 +53,7 @@ describe('Expense', () => {
   it('should retrieve expense summaries from the API', () => {
     service.getExpenseSummary().subscribe();
 
-    const request = httpTestingController.expectOne(
-      'http://localhost:3000/api/expenses/summary',
-    );
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/summary');
 
     expect(request.request.method).toBe('GET');
 
@@ -76,9 +67,7 @@ describe('Expense', () => {
       expect(summary.length).toBe(3);
     });
 
-    const request = httpTestingController.expectOne(
-      'http://localhost:3000/api/expenses/summary',
-    );
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/summary');
 
     request.flush(expectedSummary);
   });
@@ -94,23 +83,16 @@ describe('Expense', () => {
       },
     });
 
-    const request = httpTestingController.expectOne(
-      'http://localhost:3000/api/expenses/summary',
-    );
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/summary');
 
-    request.flush(
-      { message: 'Database unavailable' },
-      { status: 500, statusText: 'Server Error' },
-    );
+    request.flush({ message: 'Database unavailable' }, { status: 500, statusText: 'Server Error' });
   });
 
   // Tests whether the service sends a GET request for a specific expense
   it('should retrieve an expense by ID from the API', () => {
     service.getExpenseById('1').subscribe();
 
-    const request = httpTestingController.expectOne(
-      'http://localhost:3000/api/expenses/1',
-    );
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
 
     expect(request.request.method).toBe('GET');
 
@@ -124,9 +106,7 @@ describe('Expense', () => {
       expect(expense.description).toBe('Groceries');
     });
 
-    const request = httpTestingController.expectOne(
-      'http://localhost:3000/api/expenses/1',
-    );
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
 
     request.flush(expectedExpense);
   });
@@ -142,13 +122,51 @@ describe('Expense', () => {
       },
     });
 
-    const request = httpTestingController.expectOne(
-      'http://localhost:3000/api/expenses/1',
-    );
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
 
-    request.flush(
-      { message: "ID wasn't found" },
-      { status: 404, statusText: 'Not Found' },
-    );
+    request.flush({ message: "ID wasn't found" }, { status: 404, statusText: 'Not Found' });
+  });
+
+  // Tests whether the service sends a DELETE request for an expense
+  it('should send a DELETE request for an expense by ID', () => {
+    service.deleteExpense('1').subscribe();
+
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
+
+    expect(request.request.method).toBe('DELETE');
+
+    request.flush(null);
+  });
+
+  // Tests how the service handles a server error when deleting an expense
+  it('should handle an API error when deleting an expense', () => {
+    service.deleteExpense('1').subscribe({
+      next: () => {
+        throw new Error('Expected an HTTP error');
+      },
+      error: (error) => {
+        expect(error.status).toBe(500);
+      },
+    });
+
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
+
+    request.flush({ message: 'Database unavailable' }, { status: 500, statusText: 'Server Error' });
+  });
+
+  // Tests how the service handles a 404 response when deleting an expense
+  it('should handle a 404 error when deleting an expense that does not exist', () => {
+    service.deleteExpense('999').subscribe({
+      next: () => {
+        throw new Error('Expected an HTTP error');
+      },
+      error: (error) => {
+        expect(error.status).toBe(404);
+      },
+    });
+
+    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/999');
+
+    request.flush({ message: 'Expense not found' }, { status: 404, statusText: 'Not Found' });
   });
 });

@@ -63,7 +63,7 @@ export class Expense {
    * Sprint 1 - Student B (Marcellino Modesto)
    * Retrieves an individual expense using its unique ID.
    */
-    getExpenseById(id: string): Observable<ExpenseModel> {
+  getExpenseById(id: string): Observable<ExpenseModel> {
     return this.http.get<ExpenseModel>(`${this.apiUrl}/${id}`);
   }
 
@@ -76,5 +76,13 @@ export class Expense {
       `${this.apiUrl}/${id}`,
       expense
     );
+  }
+
+  /*
+   * Sprint 2 - Student B (Marcellino Modesto)
+   * Deletes an individual expense using its unique ID.
+   */
+  deleteExpense(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }
