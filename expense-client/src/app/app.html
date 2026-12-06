@@ -1,0 +1,38 @@
+<!-- Application header -->
+<header class="app-header">
+  <h1>Expense Tracking System</h1>
+</header>
+
+<!-- Main application layout -->
+<div class="app-layout">
+
+  <!-- Shared sidebar navigation -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+
+      <a routerLink="/expenses" routerLinkActive="active">
+        Expenses
+      </a>
+
+      <a routerLink="/categories" routerLinkActive="active">
+        Categories
+      </a>
+
+      <a routerLink="/summary" routerLinkActive="active">
+        Summary
+      </a>
+
+      <!-- Added Search link to sidebar navigation - added by Jennie Snyder -->
+      <a routerLink="/expenses/search" routerLinkActive="active">
+        Search Expenses
+      </a>
+
+    </nav>
+  </aside>
+
+  <!-- Page content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

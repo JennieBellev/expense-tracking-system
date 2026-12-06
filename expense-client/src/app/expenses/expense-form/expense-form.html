@@ -1,0 +1,108 @@
+<!--
+  Title: expense-form.html
+  Author: Leslie Espino
+  Date: 11/26/2026
+  Sprint 1
+  Task: Create Expense
+  Description: Displays the expense creation form
+  based on the Week 5 project prototype.
+-->
+
+<div class="expense-container">
+  <h1>Add Expense</h1>
+
+  <form [formGroup]="expenseForm" (ngSubmit)="onSubmit()">
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description *</label>
+      <input
+        id="description"
+        type="text"
+        formControlName="description"
+      />
+    </div>
+
+    <!-- Amount -->
+    <div class="form-group">
+      <label for="amount">Amount *</label>
+
+      <div class="amount-input">
+        <span class="currency-symbol">$</span>
+        <input
+          id="amount"
+          type="number"
+          formControlName="amount"
+          min="0.01"
+          step="0.01"
+          placeholder="0.00"
+        />
+      </div>
+    </div>
+
+    <!-- Date -->
+    <div class="form-group">
+      <label for="date">Date *</label>
+      <input
+        id="date"
+        type="date"
+        formControlName="date"
+      />
+    </div>
+
+    <!-- Category -->
+    <div class="form-group">
+      <label for="categoryId">Category *</label>
+
+      <select
+        id="categoryId"
+        formControlName="categoryId"
+      >
+        <option [ngValue]="0" disabled>
+          Select a category
+        </option>
+
+        @for (category of categories; track category.categoryId) {
+          <option [ngValue]="category.categoryId">
+            {{ category.name }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <!-- Form Buttons -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="save-button"
+        [disabled]="isSubmitting"
+      >
+        {{ isSubmitting ? 'Saving...' : 'Save' }}
+      </button>
+
+      <button
+        type="button"
+        class="cancel-button"
+        [disabled]="isSubmitting"
+        (click)="onCancel()"
+      >
+        Cancel
+      </button>
+    </div>
+
+    <!-- Success Message -->
+    @if (successMessage) {
+      <p class="success-message" role="status">
+        {{ successMessage }}
+      </p>
+    }
+
+    <!-- Error Message -->
+    @if (errorMessage) {
+      <p class="error-message" role="alert">
+        {{ errorMessage }}
+      </p>
+    }
+
+  </form>
+</div>

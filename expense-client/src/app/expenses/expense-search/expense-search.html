@@ -1,0 +1,65 @@
+<!-- Search Expenses View - added by Jennie Snyder -->
+<section class="search-container">
+  <h2>Search Expenses</h2>
+  <p class="search-subtitle">Find expenses by description keyword and/or category ID.</p>
+
+  <form class="search-form" (ngSubmit)="onSearch()">
+    <div class="form-group">
+      <label for="searchQuery">Description Keyword</label>
+      <input id="searchQuery" name="searchQuery" type="text" [(ngModel)]="searchQuery"
+        placeholder="e.g., grocery, gas, rent" />
+    </div>
+
+    <div class="form-group">
+      <label for="categoryIdInput">Category ID (Optional)</label>
+      <input id="categoryIdInput" name="categoryIdInput" type="text" [(ngModel)]="categoryIdInput"
+        placeholder="e.g., 1" />
+    </div>
+
+    <div class="button-group">
+      <button type="submit" class="btn-primary" [disabled]="isLoading()">
+        {{ isLoading() ? 'Searching...' : 'Search' }}
+      </button>
+      <button type="button" class="btn-secondary" (click)="clearSearch()">
+        Clear
+      </button>
+    </div>
+  </form>
+
+  @if (errorMessage()) {
+  <div class="error-message" role="alert">
+    {{ errorMessage() }}
+  </div>
+  }
+
+  @if (isLoading()) {
+  <p class="status-message">Searching expenses...</p>
+  }
+
+  @if (!isLoading() && hasSearched() && !errorMessage() && expenses().length === 0) {
+  <p class="status-message empty-message">No matching expenses found.</p>
+  }
+
+  @if (!isLoading() && expenses().length > 0) {
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th>Category ID</th>
+        <th>Amount</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (expense of expenses(); track $index) {
+      <tr>
+        <td>{{ expense.description }}</td>
+        <td>{{ expense.categoryId }}</td>
+        <td>{{ expense.amount | currency }}</td>
+        <td>{{ expense.date | date: 'mediumDate' }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</section>

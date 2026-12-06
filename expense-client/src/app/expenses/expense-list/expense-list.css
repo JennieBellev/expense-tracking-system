@@ -1,0 +1,98 @@
+/**
+ * Title: expense-list.css
+ * Author: Jennifer Snyder,
+ * Date: 11/28/2026
+ * Description: Styling for the ExpenseList component matching the ExpenseDetail layout.
+ */
+.expense-list-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.list-header h2 {
+  margin: 0;
+}
+
+.add-button {
+  padding: 10px 16px;
+  background-color: #1976d2;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.add-button:hover {
+  background-color: #1565c0;
+}
+
+.table-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  overflow-x: auto;
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.expense-table th,
+.expense-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.expense-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.expense-table tr:last-child td {
+  border-bottom: none;
+}
+
+.detail-link {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.detail-link:hover {
+  text-decoration: underline;
+}
+
+.status-message {
+  color: #555;
+}
+
+.error-message {
+  color: #c62828;
+  font-weight: 500;
+}
+
+/* Sprint 2 - Student B - Marcellino Modesto */
+/* Styling for the Delete Expense button */
+.delete-button {
+  padding: 6px 12px;
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #bb2d3b;
+}
