@@ -6,8 +6,7 @@
 
 /* Application header */
 .app-header {
-  background-color: #12283d;
-  border: 1px solid #333;
+  background-color: #0E3746;
   padding: 12px 20px;
   text-align: center;
 }
@@ -21,6 +20,7 @@
 /* Main layout */
 .app-layout {
   display: flex;
+  background-color: #EAE8DC;
   min-height: calc(100vh - 53px);
 }
 
@@ -31,7 +31,7 @@
   background-color: #f1f1f1;
   border-right: 1px solid #ccc;
   padding: 15px 10px;
-  background-color: #12283d;
+  background-color: #0E3746;
 }
 
 /* Navigation links */
