@@ -1,1 +1,42 @@
-<p>category-list works!</p>
+<!--
+  Title: category-list.html
+  Author: Jennifer Snyder
+  Date: 12/09/2026
+  Description: Template displaying the list of all expense categories.
+-->
+
+<div class="category-list-container">
+  <div class="list-header">
+    <h2>Categories</h2>
+    <a routerLink="/categories/new" class="add-button">Add Category</a>
+  </div>
+
+  @if (isLoading) {
+  <p class="status-message">Loading categories...</p>
+  } @else if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+  } @else if (categories.length === 0) {
+  <p class="status-message">No categories found.</p>
+  } @else {
+  <div class="table-card">
+    <table class="category-table">
+      <thead>
+        <tr>
+          <th>Category ID</th>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (category of categories; track category._id) {
+        <tr>
+          <td>{{ category.categoryId }}</td>
+          <td>{{ category.name }}</td>
+          <td>{{ category.description }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

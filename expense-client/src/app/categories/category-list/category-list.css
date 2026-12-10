@@ -1,0 +1,73 @@
+/**
+ * Title: category-list.css
+ * Author: Jennifer Snyder
+ * Date: 12/09/2026
+ * Description: Styling for the CategoryList component matching the ExpenseList layout.
+ */
+
+.category-list-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.list-header h2 {
+  margin: 0;
+}
+
+.add-button {
+  padding: 10px 16px;
+  background-color: #1976d2;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.add-button:hover {
+  background-color: #1565c0;
+}
+
+.table-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  overflow-x: auto;
+}
+
+.category-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.category-table th,
+.category-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.category-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.category-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-message {
+  color: #555;
+}
+
+.error-message {
+  color: #c62828;
+  font-weight: 500;
+}
