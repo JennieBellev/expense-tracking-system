@@ -1,0 +1,39 @@
+/**
+ * Title: category.ts
+ * Author: Jennifer Snyder
+ * Date: 12/09/2026
+ * Description: Handles HTTP requests related to categories by communicating with the Express backend API.
+ */
+
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+import { Category as CategoryModel } from '../models/category-model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class Category {
+  // Base URL for category-related API endpoints
+  private apiUrl = 'http://localhost:3000/api/categories';
+
+  constructor(private http: HttpClient) {}
+
+  /*
+   * Sprint 3 - Student C (Jennifer Snyder)
+   * Retrieves all categories from the backend API.
+   */
+  getCategories(): Observable<CategoryModel[]> {
+    return this.http.get<CategoryModel[]>(this.apiUrl);
+  }
+
+  /*
+   * Sprint 4 - Student C (Jennifer Snyder)
+   * Searches categories by keyword via GET /api/categories/search?q=<keyword>.
+   */
+  searchCategories(query: string): Observable<CategoryModel[]> {
+    const params = new HttpParams().set('q', query.trim());
+    return this.http.get<CategoryModel[]>(`${this.apiUrl}/search`, { params });
+  }
+}
