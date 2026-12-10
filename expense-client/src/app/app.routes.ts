@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { CategoryForm } from './categories/category-form/category-form';
 import { CategoryList } from './categories/category-list/category-list';
+import { CategorySearch } from './categories/category-search/category-search'; // added by Jennie Snyder
 import { ExpenseDetail } from './expenses/expense-detail/expense-detail';
 import { ExpenseForm } from './expenses/expense-form/expense-form';
 import { ExpenseList } from './expenses/expense-list/expense-list';
@@ -43,6 +44,11 @@ export const routes: Routes = [
   {
     path: 'categories/new',
     component: CategoryForm
+  },
+  // Sprint 4 - Student C (Jennifer Snyder)
+  {
+    path: 'categories/search',
+    component: CategorySearch
   },
   {
     path: 'summary',

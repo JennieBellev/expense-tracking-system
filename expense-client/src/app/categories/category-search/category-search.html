@@ -1,0 +1,39 @@
+<section class="category-search-container">
+  <h2>Search Categories</h2>
+
+  <form class="search-form" (ngSubmit)="onSearch()">
+    <input type="text" name="searchTerm" [(ngModel)]="searchTerm"
+      placeholder="Search by category name or description..." aria-label="Search categories" />
+    <button type="submit" class="btn-primary">Search</button>
+    <button type="button" class="btn-secondary" (click)="onClear()">Clear</button>
+  </form>
+
+  @if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  @if (hasSearched && !errorMessage && categories.length === 0) {
+  <p class="empty-message">No matching categories found.</p>
+  }
+
+  @if (categories.length > 0) {
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>Category ID</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (category of categories; track category._id) {
+      <tr>
+        <td>{{ category.categoryId }}</td>
+        <td>{{ category.name }}</td>
+        <td>{{ category.description }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</section>
