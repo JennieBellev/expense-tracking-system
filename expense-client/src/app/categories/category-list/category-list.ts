@@ -40,7 +40,7 @@ export class CategoryList implements OnInit {
 
     this.categoryService.getCategories().subscribe({
       next: (data) => {
-        this.categories = data;
+        this.categories = [...data].sort((a, b) => a.categoryId - b.categoryId);
         this.isLoading = false;
         this.cdr.markForCheck();
       },

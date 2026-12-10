@@ -1,1 +1,110 @@
 /* You can add global styles to this file, and also import other style files */
+/* Global Design System – Expense Tracking System
+ * Palette:
+ *   Beige background: #EAE8DC
+ *   Off-white cards:  #F4F2EC
+ *   Deep blue:        #0E3746
+ *   Red (errors/del): #BE2623
+ */
+
+:root {
+  --color-bg: #EAE8DC;
+  --color-surface: #F4F2EC;
+  --color-primary: #0E3746;
+  --color-primary-hover: #184E61;
+  --color-danger: #BE2623;
+  --color-danger-hover: #9E1E1B;
+  --color-border: rgba(14, 55, 70, 0.16);
+  --color-text-muted: #4A6570;
+}
+
+/* Base reset and typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* Headings inside page content */
+.main-content h2,
+.main-content h3 {
+  color: var(--color-primary);
+}
+
+/* Cards and table containers */
+.main-content .table-card {
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(14, 55, 70, 0.06);
+}
+
+/* Tables across all views */
+.main-content table th {
+  background-color: rgba(14, 55, 70, 0.06) !important;
+  color: var(--color-primary) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+.main-content table td {
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+/* Primary action buttons (Add Expense, Add Category, Save, Search) */
+.main-content .add-button,
+.main-content button[type='submit'] {
+  background-color: var(--color-primary) !important;
+  color: var(--color-surface) !important;
+  border: none !important;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.main-content .add-button:hover,
+.main-content button[type='submit']:hover:not(:disabled) {
+  background-color: var(--color-primary-hover) !important;
+}
+
+/* Action links (View / Edit) */
+.main-content .detail-link {
+  color: var(--color-primary) !important;
+}
+
+/* Destructive actions (Delete) */
+.main-content .delete-button {
+  background-color: var(--color-danger) !important;
+  color: #ffffff !important;
+  border-radius: 6px;
+}
+
+.main-content .delete-button:hover {
+  background-color: var(--color-danger-hover) !important;
+}
+
+/* Form inputs focus ring (replaces leftover purple focus border) */
+.main-content input:focus,
+.main-content select:focus,
+.main-content textarea:focus {
+  border-color: var(--color-primary) !important;
+  outline: none;
+}
+
+/* Status and error text */
+.main-content .status-message {
+  color: var(--color-text-muted) !important;
+}
+
+.main-content .error-message {
+  color: var(--color-danger) !important;
+}

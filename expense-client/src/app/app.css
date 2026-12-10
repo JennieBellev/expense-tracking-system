@@ -6,65 +6,67 @@
 
 /* Application header */
 .app-header {
-  background-color: #0E3746;
-  padding: 12px 20px;
-  text-align: center;
+  background-color: var(--color-primary, #0E3746);
+  padding: 14px 24px;
+  text-align: left;
+  border-bottom: 1px solid rgba(244, 242, 236, 0.12);
 }
 
 .app-header h1 {
   margin: 0;
-  font-size: 22px;
-  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-surface, #F4F2EC);
 }
 
 /* Main layout */
 .app-layout {
   display: flex;
-  background-color: #EAE8DC;
-  min-height: calc(100vh - 53px);
+  background-color: var(--color-bg, #EAE8DC);
+  min-height: calc(100vh - 58px);
 }
 
 /* Sidebar */
 .sidebar {
-  width: 150px;
+  width: 200px;
   flex-shrink: 0;
-  background-color: #f1f1f1;
-  border-right: 1px solid #ccc;
-  padding: 15px 10px;
-  background-color: #0E3746;
+  background-color: var(--color-primary, #0E3746);
+  padding: 16px 12px;
 }
 
 /* Navigation links */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 /* Individual links */
 .sidebar-nav a {
   display: block;
-  padding: 10px;
-  color: #fff;
+  padding: 10px 14px;
+  color: var(--color-surface, #F4F2EC);
   text-decoration: none;
-  font-weight: 600;
-  border-radius: 4px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
 }
 
-/* Selected navigation link */
+/* Selected navigation link (subtle slate pill from mockup) */
 .sidebar-nav a.active {
-  background-color: #1976d2;
-  color: white;
+  background-color: rgba(244, 242, 236, 0.16);
+  color: #ffffff;
+  font-weight: 600;
 }
 
 /* Hover effect */
 .sidebar-nav a:not(.active):hover {
-  background-color: #1976d2;
+  background-color: rgba(244, 242, 236, 0.08);
 }
 
 /* Page content */
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 20px;
+  padding: 24px;
 }
