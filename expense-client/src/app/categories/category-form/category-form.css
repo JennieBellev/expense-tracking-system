@@ -1,0 +1,86 @@
+/*
+ * Title: category-form.css
+ * Author: Leslie Espino
+ * Date: 12/10/2026
+ * Description: Styles the Create Category form.
+ * Sprint 3 - Student A
+ */
+
+.category-form-container {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 24px;
+  background-color: #F4F2EC;
+  border: 1px solid #d6d3c9;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  color: #0E3746;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #0E3746;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font: inherit;
+  background-color: #fff;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #0E3746;
+  outline-offset: 1px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  background-color: #0E3746;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: #0E3746;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.error-message {
+  color: #BE2623;
+  font-weight: 600;
+  margin-top: 16px;
+}

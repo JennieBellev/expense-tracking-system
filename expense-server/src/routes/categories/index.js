@@ -1,8 +1,9 @@
 /**
  * Title: index.js
- * Author: Jennifer Snyder
- * Date: 12/09/2026
- * Description: Handles category API requests (list all categories and search categories).
+ * Authors: Jennifer Snyder, Leslie Espino
+ * Date: 12/10/2026
+ * Description: Handles category API requests
+ * (list, search, and create categories).
  */
 
 "use strict";
@@ -11,9 +12,9 @@ const express = require("express");
 const { mongo } = require("../../utils/mongo");
 const router = express.Router();
 
-// ==================================================
+// ================================================
 // Sprint 3 - Student C - Jennifer Snyder
-// ==================================================
+// ================================================
 
 // GET /api/categories
 // Retrieves all categories from the Categories collection.
@@ -29,9 +30,9 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-// ==================================================
+// ================================================
 // Sprint 4 - Student C - Jennifer Snyder
-// ==================================================
+// ================================================
 
 // GET /api/categories/search?q=<keyword>
 // Searches categories by name or description (case-insensitive).
@@ -53,6 +54,7 @@ router.get("/search", async (req, res, next) => {
         .collection("Categories")
         .find(filter)
         .toArray();
+
       res.status(200).json(categories);
     }, next);
   } catch (err) {
@@ -64,9 +66,10 @@ router.get("/search", async (req, res, next) => {
 // ==================================================
 // Sprint 3 - Student B - Marcellino Modesto
 // ==================================================
+
 // GET /api/categories/:id
+// Retrieves an individual category using its numeric category ID.
 router.get("/:id", async (req, res, next) => {
-  // Get the category ID from the URL.
   const categoryId = req.params.id;
 
   if (!categoryId || categoryId.trim().length === 0) {
@@ -75,15 +78,15 @@ router.get("/:id", async (req, res, next) => {
     });
   }
 
+  const id = Number(categoryId.trim());
+
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({
+      message: "Invalid category ID",
+    });
+  }
+
   await mongo(async (db) => {
-    const id = Number(categoryId.trim());
-
-    if (!Number.isInteger(id)) {
-      return res.status(400).json({
-        message: "Invalid category ID",
-      });
-    }
-
     const category = await db.collection("Categories").findOne({
       categoryId: id,
     });
@@ -92,9 +95,77 @@ router.get("/:id", async (req, res, next) => {
       return res.status(404).json({
         message: "Category not found",
       });
-    } else {
-      return res.status(200).json(category);
     }
+
+    return res.status(200).json(category);
   }, next);
 });
+
+// ================================================
+// Sprint 3 - Student A - Leslie Espino
+// Date: 12/10/2026
+// Task: Create Category
+// ================================================
+
+// POST /api/categories
+// Creates a category associated with an existing user.
+router.post("/", async (req, res, next) => {
+  const { userId, categoryId, name, description } = req.body;
+
+  if (
+    !Number.isInteger(userId) ||
+    userId <= 0 ||
+    !Number.isInteger(categoryId) ||
+    categoryId <= 0 ||
+    typeof name !== "string" ||
+    !name.trim() ||
+    typeof description !== "string"
+  ) {
+    return res.status(400).json({
+      message: "Invalid category information.",
+    });
+  }
+
+  await mongo(async (db) => {
+    const user = await db.collection("Users").findOne({
+      userId: userId,
+    });
+
+    if (!user) {
+      return res.status(400).json({
+        message: "Invalid user ID.",
+      });
+    }
+
+    const existingCategory = await db.collection("Categories").findOne({
+      userId: userId,
+      categoryId: categoryId,
+    });
+
+    if (existingCategory) {
+      return res.status(400).json({
+        message: "Category ID already exists for this user.",
+      });
+    }
+
+    const now = new Date();
+
+    const category = {
+      userId: userId,
+      categoryId: categoryId,
+      name: name.trim(),
+      description: description.trim(),
+      dateCreated: now,
+      dateModified: now,
+    };
+
+    const result = await db.collection("Categories").insertOne(category);
+
+    res.status(201).json({
+      ...category,
+      _id: result.insertedId,
+    });
+  }, next);
+});
+
 module.exports = router;

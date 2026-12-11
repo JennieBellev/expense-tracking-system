@@ -44,4 +44,18 @@ export class Category {
     const params = new HttpParams().set('q', query.trim());
     return this.http.get<CategoryModel[]>(`${this.apiUrl}/search`, { params });
   }
+
+  /*
+   * Sprint 3 - Student A (Leslie Espino)
+   * Date: 12/10/2026
+   * Creates a new category through the backend API.
+   */
+  createCategory(category: {
+    userId: number;
+    categoryId: number;
+    name: string;
+    description: string;
+  }): Observable<CategoryModel> {
+    return this.http.post<CategoryModel>(this.apiUrl, category);
+  }
 }
