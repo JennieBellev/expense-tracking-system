@@ -61,4 +61,40 @@ router.get("/search", async (req, res, next) => {
   }
 });
 
+// ==================================================
+// Sprint 3 - Student B - Marcellino Modesto
+// ==================================================
+// GET /api/categories/:id
+router.get("/:id", async (req, res, next) => {
+  // Get the category ID from the URL.
+  const categoryId = req.params.id;
+
+  if (!categoryId || categoryId.trim().length === 0) {
+    return res.status(400).json({
+      message: "Invalid category ID",
+    });
+  }
+
+  await mongo(async (db) => {
+    const id = Number(categoryId.trim());
+
+    if (!Number.isInteger(id)) {
+      return res.status(400).json({
+        message: "Invalid category ID",
+      });
+    }
+
+    const category = await db.collection("Categories").findOne({
+      categoryId: id,
+    });
+
+    if (category === null) {
+      return res.status(404).json({
+        message: "Category not found",
+      });
+    } else {
+      return res.status(200).json(category);
+    }
+  }, next);
+});
 module.exports = router;

@@ -29,6 +29,14 @@ export class Category {
   }
 
   /*
+   * Sprint 3 - Student B (Marcellino Modesto)
+   * Retrieves a single category by its numeric category ID.
+   */
+  getCategoryById(id: number): Observable<CategoryModel> {
+    return this.http.get<CategoryModel>(`${this.apiUrl}/${id}`);
+  }
+
+  /*
    * Sprint 4 - Student C (Jennifer Snyder)
    * Searches categories by keyword via GET /api/categories/search?q=<keyword>.
    */

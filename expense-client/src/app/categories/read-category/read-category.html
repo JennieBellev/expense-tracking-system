@@ -1,0 +1,45 @@
+<!--
+  Title: read-category.html
+  Author: Marcellino Modesto
+  Date: 12/11/2026
+  Description: Template displaying the Category Details by ID.
+-->
+
+<div class="category-detail-container">
+  <h2>Category Details</h2>
+
+  @if (isLoading) {
+    <p>Loading category details...</p>
+  } @else if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  } @else if (category) {
+    <div class="expense-card">
+      <div class="detail-row">
+        <span>Category Name</span>
+        <strong>{{ category.name }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Description</span>
+        <strong>{{ category.description }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Category ID</span>
+        <strong>{{ category.categoryId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>User ID</span>
+        <strong>{{ category.userId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Date Created</span>
+        <strong>{{ category.dateCreated | date: 'longDate' }}</strong>
+      </div>
+    </div>
+  }
+
+  <a routerLink="/categories" class="back-link">Back to Categories</a>
+</div>

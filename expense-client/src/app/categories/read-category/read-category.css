@@ -1,0 +1,56 @@
+/**
+ * Title: read-category.css
+ * Author: Marcellino
+ * Date: 12/11/2026
+ * Description: Styling for the Read-Category component matching the ExpenseDetails layout.
+ */
+
+.category-detail-container {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h2 {
+  margin-bottom: 24px;
+  color: #0E3746;
+  font-size: 26px;
+}
+
+.error-message {
+  color: #c62828;
+  padding: 12px;
+  background-color: #ffebee;
+  border-radius: 6px;
+}
+
+.expense-card {
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 18px;
+  background-color: #0E3746;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+

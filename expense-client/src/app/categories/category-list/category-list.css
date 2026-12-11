@@ -71,3 +71,10 @@
   color: #c62828;
   font-weight: 500;
 }
+
+/** Sprint 3 - View Category link CSS (Marcellino Modesto) **/
+.detail-link {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 600;
+}

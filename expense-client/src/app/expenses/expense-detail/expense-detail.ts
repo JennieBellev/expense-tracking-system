@@ -4,7 +4,7 @@
  * The expense ID is obtained from the current route parameters.
  */
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 
@@ -19,12 +19,13 @@ import { Expense as ExpenseService } from '../../services/expense';
 })
 export class ExpenseDetail implements OnInit {
   expense: ExpenseModel | null = null; // Stores the retrieved expense
-  isLoading = true;                    // Tracks whether the API request is running
-  errorMessage = '';                   // Stores an error message if retrieval fails
+  isLoading = true; // Tracks whether the API request is running
+  errorMessage = ''; // Stores an error message if retrieval fails
 
   constructor(
     private route: ActivatedRoute,
     private expenseService: ExpenseService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   /*
@@ -46,10 +47,12 @@ export class ExpenseDetail implements OnInit {
       next: (expense) => {
         this.expense = expense;
         this.isLoading = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.errorMessage = 'Unable to retrieve expense.';
         this.isLoading = false;
+        this.cdr.markForCheck();
       },
     });
   }
