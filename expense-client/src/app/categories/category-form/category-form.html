@@ -1,1 +1,77 @@
-<p>category-form works!</p>
+<!--
+  Title: category-form.html
+  Author: Leslie Espino
+  Date: 12/10/2026
+  Description: Form for creating a new category.
+  Sprint 3 - Student A
+-->
+
+<div class="category-form-container">
+  <h2>Create Category</h2>
+
+  <form (ngSubmit)="createCategory()" #categoryForm="ngForm">
+
+    <div class="form-group">
+      <label for="userId">User ID *</label>
+      <input
+        type="number"
+        id="userId"
+        name="userId"
+        [(ngModel)]="userId"
+        min="1"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="categoryId">Category ID *</label>
+      <input
+        type="number"
+        id="categoryId"
+        name="categoryId"
+        [(ngModel)]="categoryId"
+        min="1"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="name">Category Name *</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="name"
+        placeholder="Enter category name"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="description"
+        placeholder="Enter category description"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="categoryForm.invalid || isSubmitting"
+    >
+      {{ isSubmitting ? 'Creating...' : 'Create Category' }}
+    </button>
+
+    <p *ngIf="successMessage" class="success-message" role="status">
+      {{ successMessage }}
+    </p>
+
+    <p *ngIf="errorMessage" class="error-message" role="alert">
+      {{ errorMessage }}
+    </p>
+
+  </form>
+</div>
