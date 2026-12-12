@@ -168,4 +168,45 @@ router.post("/", async (req, res, next) => {
   }, next);
 });
 
+// ==================================================
+// Sprint 4 - Student B - Marcellino Modesto
+// ==================================================
+
+const { ObjectId } = require("mongodb");
+
+// ==================================================
+// Sprint 4 - Student B - Marcellino Modesto
+// ==================================================
+
+// DELETE a category by ID
+router.delete("/:id", async (req, res, next) => {
+  try {
+    // Get ID from Categories database
+    const { id } = req.params;
+
+    await mongo(async (db) => {
+      const filter = ObjectId.isValid(id)
+        ? { _id: { $in: [id, new ObjectId(id)] } }
+        : { _id: id };
+
+      const result = await db.collection("Categories").deleteOne(filter);
+
+      if (result.deletedCount === 0) {
+        return res.status(404).send({
+          message: "Category not found",
+        });
+      }
+
+      res.send({
+        message: "Category successfully deleted",
+        id: id,
+      });
+    }, next);
+  } catch (err) {
+    console.error(err);
+    next(err);
+  }
+});
+
 module.exports = router;
+

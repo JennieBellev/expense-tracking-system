@@ -58,4 +58,12 @@ export class Category {
   }): Observable<CategoryModel> {
     return this.http.post<CategoryModel>(this.apiUrl, category);
   }
+
+  /*
+   * Sprint 4 - Student B (Marcellino Modesto)
+   * Deletes an individual category using its unique ID.
+   */
+  deleteCategory(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }

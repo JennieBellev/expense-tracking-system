@@ -34,10 +34,20 @@
               <td>{{ category.categoryId }}</td>
               <td>{{ category.name }}</td>
               <td>{{ category.description }}</td>
-              
+
               <!-- Sprint 3 - View Category (Marcellino Modesto) -->
               <td>
                 <a [routerLink]="['/categories', category.categoryId]" class="detail-link">View</a>
+
+
+              <!-- Sprint 4 - Delete Category (Marcellino Modesto) -->
+                <button
+                  type="button"
+                  class="delete-button"
+                  (click)="deleteCategory(category._id)"
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           }

@@ -52,4 +52,22 @@ export class CategoryList implements OnInit {
       },
     });
   }
+
+  /*
+   * Sprint 4 - Student B (Marcellino Modesto)
+   * Deletes an individual category using its unique ID.
+   */
+  deleteCategory(id: string): void {
+    if (confirm(`Are you sure you want to delete category ${id}?`)) {
+      this.categoryService.deleteCategory(id).subscribe({
+        next: () => {
+          this.loadCategories();
+        },
+        error: (err) => {
+          console.error('Error deleting category:', err);
+          this.errorMessage = 'Unable to delete category. Please try again.';
+        },
+      });
+    }
+  }
 }

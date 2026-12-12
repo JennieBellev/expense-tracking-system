@@ -19,6 +19,7 @@ describe('CategoryList', () => {
 
   let categoryService: {
     getCategories: ReturnType<typeof vi.fn>;
+    deleteCategory: ReturnType<typeof vi.fn>;
   };
 
   const mockCategories = [
@@ -45,6 +46,7 @@ describe('CategoryList', () => {
   beforeEach(async () => {
     categoryService = {
       getCategories: vi.fn().mockReturnValue(of([])),
+      deleteCategory: vi.fn().mockReturnValue(of({})),
     };
 
     await TestBed.configureTestingModule({
@@ -103,9 +105,7 @@ describe('CategoryList', () => {
 
     fixture.detectChanges();
 
-    expect(component.errorMessage).toBe(
-      'Unable to load categories. Please try again later.',
-    );
+    expect(component.errorMessage).toBe('Unable to load categories. Please try again later.');
     expect(component.isLoading).toBe(false);
     expect(consoleSpy).toHaveBeenCalled();
 
@@ -114,6 +114,66 @@ describe('CategoryList', () => {
       'Unable to load categories',
     );
 
+    consoleSpy.mockRestore();
+  });
+
+   /*
+   * Sprint 4 - Student B (Marcellino Modesto)
+   * Unit tests to delete an individual category.
+   */
+
+  // Unit Test 4: Successfully deletes a category and reloads the list
+  it('should delete a category and reload the category list', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const categoryId = mockCategories[0]._id;
+
+    categoryService.getCategories.mockReturnValue(of(mockCategories));
+    categoryService.deleteCategory.mockReturnValue(of({}));
+
+    fixture.detectChanges();
+
+    component.deleteCategory(categoryId);
+
+    expect(confirmSpy).toHaveBeenCalled();
+    expect(categoryService.deleteCategory).toHaveBeenCalledWith(categoryId);
+    expect(categoryService.getCategories).toHaveBeenCalledTimes(2);
+
+    confirmSpy.mockRestore();
+  });
+
+  // Unit Test 5: Does not delete when the user cancels confirmation
+  it('should not delete a category when confirmation is cancelled', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const categoryId = mockCategories[0]._id;
+
+    fixture.detectChanges();
+
+    component.deleteCategory(categoryId);
+
+    expect(confirmSpy).toHaveBeenCalled();
+    expect(categoryService.deleteCategory).not.toHaveBeenCalled();
+
+    confirmSpy.mockRestore();
+  });
+
+  // Unit Test 6: Displays an error when category deletion fails
+  it('should display an error message when deleting a category fails', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const categoryId = mockCategories[0]._id;
+
+    categoryService.deleteCategory.mockReturnValue(
+      throwError(() => new Error('Unable to delete category')),
+    );
+
+    fixture.detectChanges();
+
+    component.deleteCategory(categoryId);
+
+    expect(component.errorMessage).toBe('Unable to delete category. Please try again.');
+    expect(consoleSpy).toHaveBeenCalled();
+
+    confirmSpy.mockRestore();
     consoleSpy.mockRestore();
   });
 });

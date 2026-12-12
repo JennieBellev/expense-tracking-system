@@ -3,8 +3,6 @@ import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { ReadCategory } from './read-category';
 import { Category as CategoryService } from '../../services/category';
-let component: ReadCategory;
-let fixture: ComponentFixture<ReadCategory>;
 
 describe('ReadCategory', () => {
   let component: ReadCategory;
@@ -86,4 +84,9 @@ describe('ReadCategory', () => {
     expect(component.errorMessage).toBe('Unable to retrieve category.');
     expect(component.isLoading).toBe(false);
   });
+
 });
+
+
+
+
