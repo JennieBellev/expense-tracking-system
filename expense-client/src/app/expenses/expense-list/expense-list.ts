@@ -30,7 +30,7 @@ export class ExpenseList implements OnInit {
 
   constructor(
     private expenseService: ExpenseService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -59,21 +59,21 @@ export class ExpenseList implements OnInit {
     });
   }
 
-   /*
+  /*
    * Sprint 2 - Student B (Marcellino Modesto)
    * Deletes an individual expense using its unique ID.
    */
   deleteExpense(id: string): void {
     if (confirm(`Are you sure you want to delete expense ${id}?`)) {
       this.expenseService.deleteExpense(id).subscribe({
-  next: () => {
-    this.loadExpenses();
-  },
-  error: (err) => {
-    console.error('Error deleting expense:', err);
-    this.errorMessage = 'Unable to delete expense. Please try again.';
-  },
-});
+        next: () => {
+          this.loadExpenses();
+        },
+        error: (err) => {
+          console.error('Error deleting expense:', err);
+          this.errorMessage = 'Unable to delete expense. Please try again.';
+        },
+      });
     }
   }
 }

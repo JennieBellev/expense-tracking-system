@@ -1,25 +1,30 @@
+
 .expense-detail-container {
   max-width: 700px;
-  margin: 30px auto;
+  margin: 40px auto;
   padding: 20px;
 }
 
 h2 {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  color: #0E3746;
+  font-size: 26px;
 }
 
 .expense-card {
   padding: 24px;
-  border: 1px solid #ddd;
+  border: 1px solid #e5e5e5;
   border-radius: 8px;
   background-color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 }
 
 .detail-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid #eee;
 }
 
@@ -27,10 +32,52 @@ h2 {
   border-bottom: none;
 }
 
-.detail-label {
+.detail-row span {
+  color: #34515c;
+}
+
+.detail-row strong {
+  color: #0E3746;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 18px;
+  background-color: #0E3746;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
   font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.back-link:hover {
+  background-color: #19566b;
 }
 
 .error-message {
   color: #c62828;
+  padding: 12px;
+  background-color: #ffebee;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .expense-detail-container {
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .detail-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .detail-row strong {
+    text-align: left;
+  }
 }

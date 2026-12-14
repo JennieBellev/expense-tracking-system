@@ -1,55 +1,67 @@
 import { Routes } from '@angular/router';
 import { CategoryForm } from './categories/category-form/category-form';
 import { CategoryList } from './categories/category-list/category-list';
+import { CategorySearch } from './categories/category-search/category-search'; // added by Jennie Snyder
 import { ExpenseDetail } from './expenses/expense-detail/expense-detail';
 import { ExpenseForm } from './expenses/expense-form/expense-form';
 import { ExpenseList } from './expenses/expense-list/expense-list';
 import { ExpenseEdit } from './expenses/expense-edit/expense-edit';
 import { ExpenseSearch } from './expenses/expense-search/expense-search'; // added by Jennie Snyder
 import { Summary } from './summary/summary';
+import { ReadCategory } from './categories/read-category/read-category';
 
 export const routes: Routes = [
   {
     path: '',
     redirectTo: 'expenses',
-    pathMatch: 'full'
+    pathMatch: 'full',
   },
   {
     path: 'expenses',
-    component: ExpenseList
+    component: ExpenseList,
   },
   {
     path: 'expenses/new',
-    component: ExpenseForm
+    component: ExpenseForm,
   },
   // Sprint 2 - Student C (Jennifer Snyder) - placed above expenses/:id - added by Jennie Snyder
   {
     path: 'expenses/search',
-    component: ExpenseSearch
+    component: ExpenseSearch,
   },
   // Sprint 2 - Student A (Leslie Espino)
   {
     path: 'expenses/:id/edit',
-    component: ExpenseEdit
+    component: ExpenseEdit,
   },
   {
     path: 'expenses/:id',
-    component: ExpenseDetail
+    component: ExpenseDetail,
   },
   {
     path: 'categories',
-    component: CategoryList
+    component: CategoryList,
   },
   {
     path: 'categories/new',
-    component: CategoryForm
+    component: CategoryForm,
+  },
+  // Sprint 4 - Student C (Jennifer Snyder)
+  {
+    path: 'categories/search',
+    component: CategorySearch,
+  },
+  // Sprint 3 - Student B (Marcellino Modesto)
+  {
+    path: 'categories/:id',
+    component: ReadCategory,
   },
   {
     path: 'summary',
-    component: Summary
+    component: Summary,
   },
   {
     path: '**',
-    redirectTo: 'expenses'
-  }
+    redirectTo: 'expenses',
+  },
 ];
