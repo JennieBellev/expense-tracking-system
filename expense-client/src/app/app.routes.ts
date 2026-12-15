@@ -10,11 +10,12 @@ import { ExpenseSearch } from './expenses/expense-search/expense-search'; // add
 import { Summary } from './summary/summary';
 import { ReadCategory } from './categories/read-category/read-category';
 import { UpdateCategory } from './categories/update-category/update-category';
+import { Welcome } from './welcome/welcome'; // added by Jennie Snyder Student C
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'expenses',
+    redirectTo: 'welcome',
     pathMatch: 'full',
   },
   {
@@ -67,7 +68,11 @@ export const routes: Routes = [
     component: Summary,
   },
   {
+    path: 'welcome', // added by Jennie Snyder Student C
+    component: Welcome,
+  },
+  {
     path: '**',
-    redirectTo: 'expenses',
+    redirectTo: 'welcome',
   },
 ];

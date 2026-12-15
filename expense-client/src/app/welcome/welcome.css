@@ -1,0 +1,203 @@
+/**
+ * Title: welcome.css
+ * Authors: Jennifer Snyder
+ * Student C
+ * Date: 12/13/2026
+ * Description: Handles hero section styling for the welcome page of the expense tracking system. This includes styling for the hero image, text, and buttons that allow users to navigate to different sections of the application
+ */
+
+ .dashboard-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+ }
+
+ /* Hero Summary Card */
+ .hero-card {
+background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 18px rgba(14, 55, 70, 0.07);
+ }
+
+ .hero-label {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+ }
+
+  .hero-amount {
+    margin: 0.25rem 0 1.25rem;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-box {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+  }
+
+  .stat-title {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-top: 0.25rem 0 0.55rem;
+  }
+
+  .progress-track {
+    height: 8px;
+    background-color: rgba(14, 55, 70, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: 999px;
+  }
+
+  /* Quick Action Buttons */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.action-card {
+  padding: 1rem 0.5rem;
+}
+
+.action-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(14, 55, 70, 0.12);
+}
+
+    .action-tile {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 0.9rem 0.5rem;
+      text-align: center;
+      text-decoration: none;
+      color: var(--color-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(14, 55, 70, 0.05);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .action-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-primary);
+      box-shadow: 0 6px 16px rgba(14, 55, 70, 0.1);
+    }
+
+    .action-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+    }
+
+    /* 3. Recent Transaction Cards */
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .recent-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .view-all-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .view-all-link:hover {
+      text-decoration: underline;
+    }
+
+    .transaction-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .transaction-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  background-color: #F4F2EC;
+  border-radius: 12px;
+  padding: 14px 18px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+    .transaction-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(14, 55, 70, 0.1);
+}
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .tx-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--color-bg);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .tx-title {
+      margin: 0;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .tx-date {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    .tx-amount {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
