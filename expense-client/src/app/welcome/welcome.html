@@ -32,7 +32,7 @@
 
   <!-- 2. Quick Action Tiles -->
   <section class="quick-actions">
-    <a routerLink="/expenses/create" class="action-tile">
+  <a routerLink="/expenses/new" class="action-tile">
       <span class="action-icon">+</span>
       <span>Add Expense</span>
     </a>
@@ -48,10 +48,6 @@
       <span class="action-icon">◎</span>
       <span>Find Category</span>
     </a>
-    <a routerLink="/expenses/new" class="action-tile">
-      <span class="action-icon">+</span>
-      <span>Add Expense</span>
-    </a>
   </section>
 
   <!-- 3. Recent Transaction Cards -->
@@ -62,27 +58,17 @@
     </div>
 
     <div class="transaction-list">
-      <div class="transaction-card">
+      @for (item of recentExpenses; track item.title + item.date) {
+      <a [routerLink]="item.route" class="transaction-card">
         <div class="tx-left">
-          <div class="tx-badge">🍔</div>
+          <div class="tx-badge">{{ item.icon }}</div>
           <div>
-            <p class="tx-title">Food &amp; Dining</p>
-            <span class="tx-date">Dec 12, 2026</span>
+            <p class="tx-title">{{ item.title }}</p>
+            <span class="tx-date">{{ item.date }}</span>
           </div>
         </div>
-        <span class="tx-amount">-$60.00</span>
-      </div>
-
-      <div class="transaction-card">
-        <div class="tx-left">
-          <div class="tx-badge">⚡</div>
-          <div>
-            <p class="tx-title">Utility Bill</p>
-            <span class="tx-date">Dec 10, 2026</span>
-          </div>
-        </div>
-        <span class="tx-amount">-$98.40</span>
-      </div>
+        <span class="tx-amount">{{ item.amount }}</span>
+      </a>
+      }
     </div>
   </section>
-</div>
