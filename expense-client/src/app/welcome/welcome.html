@@ -1,0 +1,74 @@
+<!--
+  Title: welcome.html
+  Author: Jennifer Snyder (Student C)
+  Date: 12/13/2026
+  Description: Hero section and quick-action cards for the welcome page of the expense tracking system.
+-->
+
+<div class="dashboard-shell">
+  <!-- 1. Hero Summary Card -->
+  <section class="hero-card">
+    <p class="hero-label">Total Tracked Expenses</p>
+    <h1 class="hero-amount">$2,185.40</h1>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <span class="stat-title">This Month</span>
+        <strong class="stat-value">$640.00</strong>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 65%"></div>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-title">Active Categories</span>
+        <strong class="stat-value">6</strong>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 80%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Quick Action Tiles -->
+  <section class="quick-actions">
+  <a routerLink="/expenses/new" class="action-tile">
+      <span class="action-icon">+</span>
+      <span>Add Expense</span>
+    </a>
+    <a routerLink="/expenses/search" class="action-tile">
+      <span class="action-icon">⌕</span>
+      <span>Search</span>
+    </a>
+    <a routerLink="/categories" class="action-tile">
+      <span class="action-icon">☰</span>
+      <span>Categories</span>
+    </a>
+    <a routerLink="/categories/search" class="action-tile">
+      <span class="action-icon">◎</span>
+      <span>Find Category</span>
+    </a>
+  </section>
+
+  <!-- 3. Recent Transaction Cards -->
+  <section class="recent-container">
+    <div class="recent-header">
+      <h2>Recent Expenses</h2>
+      <a routerLink="/expenses" class="view-all-link">View all</a>
+    </div>
+
+    <div class="transaction-list">
+      @for (item of recentExpenses; track item.title + item.date) {
+      <a [routerLink]="item.route" class="transaction-card">
+        <div class="tx-left">
+          <div class="tx-badge">{{ item.icon }}</div>
+          <div>
+            <p class="tx-title">{{ item.title }}</p>
+            <span class="tx-date">{{ item.date }}</span>
+          </div>
+        </div>
+        <span class="tx-amount">{{ item.amount }}</span>
+      </a>
+      }
+    </div>
+  </section>

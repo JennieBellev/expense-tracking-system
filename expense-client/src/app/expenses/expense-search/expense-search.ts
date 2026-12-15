@@ -1,15 +1,21 @@
 /**
- * Title: expense-search.ts
- * Author: Jennifer Snyder
- * Date: 12/05/2026
- * Description: Component for searching expenses by description keyword and/or category ID.
+- Title: expense-search.ts
+- Author: Jennifer Snyder
+- Date: 12/05/2026
+- Description: Component for searching expenses by description keyword and/or category name or ID.
  */
 
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { Expense } from '../../services/expense';
 import { Expense as ExpenseModel } from '../../models/expense-model';
+
+interface CategoryOption {
+  categoryId: number;
+  name: string;
+}
 
 @Component({
   selector: 'app-expense-search',
@@ -17,18 +23,28 @@ import { Expense as ExpenseModel } from '../../models/expense-model';
   templateUrl: './expense-search.html',
   styleUrl: './expense-search.css',
 })
-export class ExpenseSearch {
+export class ExpenseSearch implements OnInit {
   // Form inputs bound to the search bar - added by Jennie Snyder
   searchQuery = '';
   categoryIdInput = '';
 
   // Reactive UI state using Angular signals - added by Jennie Snyder
   expenses = signal<ExpenseModel[]>([]);
+  categories = signal<CategoryOption[]>([]);
   isLoading = signal(false);
   hasSearched = signal(false);
   errorMessage = signal('');
 
+  private http = inject(HttpClient, { optional: true });
+
   constructor(private expenseService: Expense) {}
+
+  ngOnInit(): void {
+    this.http?.get<CategoryOption[]>('http://localhost:3000/api/categories').subscribe({
+      next: (data) => this.categories.set(data),
+      error: () => {},
+    });
+  }
 
   onSearch(): void {
     this.errorMessage.set('');
@@ -38,11 +54,20 @@ export class ExpenseSearch {
     let parsedCategoryId: number | undefined;
 
     if (trimmedCategory !== '') {
-      parsedCategoryId = Number(trimmedCategory);
-      if (!Number.isInteger(parsedCategoryId)) {
-        this.isLoading.set(false);
-        this.errorMessage.set('Category ID must be a whole number.');
-        return;
+      const asNumber = Number(trimmedCategory);
+      if (Number.isInteger(asNumber)) {
+        parsedCategoryId = asNumber;
+      } else {
+        const match = this.categories().find((c) =>
+          c.name.toLowerCase().includes(trimmedCategory.toLowerCase())
+        );
+        if (match) {
+          parsedCategoryId = match.categoryId;
+        } else {
+          this.isLoading.set(false);
+          this.errorMessage.set('No matching category found. Enter a category name or ID.');
+          return;
+        }
       }
     }
 
@@ -59,6 +84,10 @@ export class ExpenseSearch {
         this.errorMessage.set('Unable to search expenses. Please try again.');
       },
     });
+  }
+
+  getCategoryName(categoryId: number): string {
+    return this.categories().find((c) => c.categoryId === categoryId)?.name ?? `Category ${categoryId}`;
   }
 
   clearSearch(): void {

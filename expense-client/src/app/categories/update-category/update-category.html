@@ -1,0 +1,58 @@
+<!--
+  Title: update-category.html
+  Author: Leslie Espino
+  Date: 12/13/2026
+  Description: Displays the form for updating an existing category.
+  Sprint 4 - Student A
+-->
+
+<div class="category-form-container">
+  <h2>Update Category</h2>
+
+  <p *ngIf="isLoading">Loading category...</p>
+
+  <p *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </p>
+
+  <form *ngIf="categoryLoaded" (ngSubmit)="updateCategory()">
+    <div class="form-group">
+      <label for="categoryId">Category ID</label>
+      <input
+        id="categoryId"
+        type="number"
+        [value]="categoryId"
+        readonly
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="name">Category Name *</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        [(ngModel)]="name"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="description"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Updating...' : 'Update Category' }}
+    </button>
+  </form>
+</div>

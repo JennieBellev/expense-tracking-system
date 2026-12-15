@@ -1,0 +1,103 @@
+
+.summary-page {
+  background-color: #EAE8DC;
+  color: #0E3746;
+  padding: 24px;
+  border-radius: 16px;
+}
+
+.summary-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.summary-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  color: #0E3746;
+}
+
+.summary-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+  background-color: #0E3746;
+  color: #F4F2EC;
+}
+
+.btn-secondary {
+  background-color: #F4F2EC;
+  color: #0E3746;
+  border: 1px solid rgba(14, 55, 70, 0.2);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(14, 55, 70, 0.12);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  background-color: #F4F2EC;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(14, 55, 70, 0.06);
+}
+
+.metric-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  display: block;
+  font-size: 1.65rem;
+  color: #0E3746;
+  margin-bottom: 4px;
+}
+
+.metric-detail {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.error-banner {
+  background-color: #F4F2EC;
+  color: #BE2623;
+  border-left: 4px solid #BE2623;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+}

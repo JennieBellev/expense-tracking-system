@@ -1,1 +1,24 @@
-<p>summary works!</p>
+<section class="summary-page">
+  <!-- Top heading and quick navigation buttons -->
+  <header class="summary-header">
+    <div>
+      <h1>Expense Summary</h1>
+      <p class="summary-subtitle">Quick Snapshot of Spending and Categories</p>
+    </div>
+    <div class="summary-actions">
+      <a routerLink="/expenses" class="btn-primary">View All Expenses</a>
+      <a routerLink="/categories" class="btn-secondary">Manage Categories</a>
+    </div>
+  </header>
+
+  <!-- Key metric cards -->
+  <div class="metrics-grid">
+    @for (metric of metrics; track metric.label) {
+    <article class="metric-card">
+      <span class="metric-label">{{ metric.label }}</span>
+      <strong class="metric-value">{{ metric.value }}</strong>
+      <p class="metric-detail">{{ metric.detail }}</p>
+    </article>
+    }
+  </div>
+</section>

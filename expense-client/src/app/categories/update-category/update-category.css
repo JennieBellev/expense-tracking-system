@@ -1,0 +1,85 @@
+/*
+ * Title: update-category.css
+ * Author: Leslie Espino
+ * Date: 12/13/2026
+ * Description: Styles the Update Category form.
+ * Sprint 4 - Student A
+ */
+
+.category-form-container {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  background-color: #F4F2EC;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: #0E3746;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #0E3746;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #b8b8b8;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+input[readonly] {
+  background-color: #EAE8DC;
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #0E3746;
+}
+
+button {
+  background-color: #0E3746;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: #0E3746;
+  font-weight: 600;
+}
+
+.error-message {
+  color: #BE2623;
+  font-weight: 600;
+}

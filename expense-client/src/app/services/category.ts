@@ -66,4 +66,22 @@ export class Category {
   deleteCategory(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  /*
+   * Sprint 4 - Student A (Leslie Espino)
+   * Date: 12/13/2026
+   * Updates an existing category through the backend API.
+   */
+  updateCategory(
+    id: number,
+    category: {
+      name: string;
+      description: string;
+    }
+  ): Observable<CategoryModel> {
+    return this.http.put<CategoryModel>(
+      `${this.apiUrl}/${id}`,
+      category
+    );
+  }
 }
