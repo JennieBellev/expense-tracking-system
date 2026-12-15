@@ -9,6 +9,7 @@ import { ExpenseEdit } from './expenses/expense-edit/expense-edit';
 import { ExpenseSearch } from './expenses/expense-search/expense-search'; // added by Jennie Snyder
 import { Summary } from './summary/summary';
 import { ReadCategory } from './categories/read-category/read-category';
+import { UpdateCategory } from './categories/update-category/update-category';
 
 export const routes: Routes = [
   {
@@ -50,6 +51,11 @@ export const routes: Routes = [
   {
     path: 'categories/search',
     component: CategorySearch,
+  },
+  // Sprint 4 - Student A (Leslie Espino)
+  {
+    path: 'categories/:id/edit',
+    component: UpdateCategory,
   },
   // Sprint 3 - Student B (Marcellino Modesto)
   {

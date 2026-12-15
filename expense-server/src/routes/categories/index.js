@@ -208,5 +208,76 @@ router.delete("/:id", async (req, res, next) => {
   }
 });
 
-module.exports = router;
+// ================================================
+// Sprint 4 - Student A - Leslie Espino
+// Date: 12/13/2026
+// Task: Update Category
+// ================================================
 
+// PUT /api/categories/:id
+// Updates the name and description of an existing category.
+router.put("/:id", async (req, res, next) => {
+  const categoryId = Number(req.params.id);
+  const { name, description } = req.body || {};
+
+  if (
+    !Number.isInteger(categoryId) ||
+    categoryId <= 0 ||
+    typeof name !== "string" ||
+    !name.trim() ||
+    typeof description !== "string"
+  ) {
+    return res.status(400).json({
+      message: "Invalid category information.",
+    });
+  }
+
+  await mongo(async (db) => {
+    const categories = db.collection("Categories");
+
+    const category = await categories.findOne({
+      categoryId: categoryId,
+    });
+
+    if (!category) {
+      return res.status(404).json({
+        message: "Category not found.",
+      });
+    }
+
+    const existingCategory = await categories.findOne({
+      name: name.trim(),
+      _id: { $ne: category._id },
+    });
+
+    if (existingCategory) {
+      return res.status(400).json({
+        message: "Category name already exists.",
+      });
+    }
+
+    const updatedCategory = {
+      name: name.trim(),
+      description: description.trim(),
+      dateModified: new Date(),
+    };
+
+    const result = await categories.updateOne(
+      { _id: category._id },
+      { $set: updatedCategory }
+    );
+
+    if (result.matchedCount === 0) {
+      return res.status(404).json({
+        message: "Category not found.",
+      });
+    }
+
+    return res.status(200).json({
+      ...category,
+      ...updatedCategory,
+    });
+  }, next);
+});
+
+module.exports = router;

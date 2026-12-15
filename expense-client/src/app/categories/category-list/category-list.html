@@ -39,8 +39,10 @@
               <td>
                 <a [routerLink]="['/categories', category.categoryId]" class="detail-link">View</a>
 
+                <!-- Sprint 4 - Update Category (Leslie Espino) -->
+                <a [routerLink]="['/categories', category.categoryId, 'edit']" class="detail-link">Edit</a>
 
-              <!-- Sprint 4 - Delete Category (Marcellino Modesto) -->
+                <!-- Sprint 4 - Delete Category (Marcellino Modesto) -->
                 <button
                   type="button"
                   class="delete-button"

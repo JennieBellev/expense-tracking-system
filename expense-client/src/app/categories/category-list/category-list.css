@@ -88,7 +88,7 @@
   border: none;
   border-radius: 4px;
   font-weight: 600;
-  cursor: pointer; 
+  cursor: pointer;
   margin-left: 14px;
 }
 
@@ -96,3 +96,9 @@
   background-color: #bb2d3b;
 }
 
+/* Sprint 4 - Student A (Leslie Espino)
+ * Spacing between category action links.
+ */
+.detail-link + .detail-link {
+  margin-left: 12px;
+}
