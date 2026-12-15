@@ -1,22 +1,29 @@
 /**
- * Title: expense-form.ts
- * Author: Leslie Espino
- * Date: 11/26/2026
- * Sprint 1
- * Task: Create Expense
- * Description: Handles expense form validation,
- * category selection, and expense submission.
+- Title: expense-form.ts
+- Author: Leslie Espino
+- Updated by: Jennifer Snyder (Student C) 12/15/2026
+- Date: 11/26/2026
+- Sprint 1
+- Task: Create Expense
+- Description: Handles expense form validation,
+- category selection, and expense submission.
  */
 
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {
   FormBuilder,
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Expense } from '../../services/expense';
+
+interface CategoryOption {
+  categoryId: number;
+  name: string;
+}
 
 @Component({
   selector: 'app-expense-form',
@@ -24,17 +31,18 @@ import { Expense } from '../../services/expense';
   templateUrl: './expense-form.html',
   styleUrl: './expense-form.css',
 })
-export class ExpenseForm {
+export class ExpenseForm implements OnInit {
   private fb = inject(FormBuilder);
- private expenseService = inject(Expense);
+  private expenseService = inject(Expense);
   private router = inject(Router);
+  private http = inject(HttpClient, { optional: true });
 
   successMessage = '';
   errorMessage = '';
   isSubmitting = false;
 
-  // Temporary category options until the category API is available.
-  categories = [
+  // Fallback category options, updated dynamically from /api/categories on init.
+  categories: CategoryOption[] = [
     { categoryId: 1, name: 'Food' },
     { categoryId: 2, name: 'Transportation' },
     { categoryId: 3, name: 'Entertainment' }
@@ -57,6 +65,17 @@ export class ExpenseForm {
       Validators.min(1)
     ]]
   });
+
+  ngOnInit(): void {
+    this.http?.get<CategoryOption[]>('http://localhost:3000/api/categories').subscribe({
+      next: (data) => {
+        if (data.length > 0) {
+          this.categories = data;
+        }
+      },
+      error: () => {},
+    });
+  }
 
   // Submit the expense to the API.
   onSubmit(): void {
