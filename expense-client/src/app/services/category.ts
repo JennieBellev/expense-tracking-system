@@ -16,7 +16,7 @@ import { Category as CategoryModel } from '../models/category-model';
 })
 export class Category {
   // Base URL for category-related API endpoints
-  private apiUrl = '/api/categories';
+  private apiUrl = 'https://expense-tracking-system-group-two.onrender.com/api/categories';
 
   constructor(private http: HttpClient) {}
 

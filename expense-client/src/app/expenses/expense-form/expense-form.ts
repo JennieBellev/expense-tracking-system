@@ -67,7 +67,7 @@ export class ExpenseForm implements OnInit {
   });
 
   ngOnInit(): void {
-    this.http?.get<CategoryOption[]>('/api/categories').subscribe({
+    this.http?.get<CategoryOption[]>('https://expense-tracking-system-group-two.onrender.com/api/categories').subscribe({
       next: (data) => {
         if (data.length > 0) {
           this.categories = data;

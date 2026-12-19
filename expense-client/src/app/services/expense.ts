@@ -31,7 +31,7 @@ export interface CreatedExpense extends CreateExpense {
 })
 export class Expense {
   // Base URL for expense-related API endpoints
-  private apiUrl = '/api/expenses';
+  private apiUrl = 'https://expense-tracking-system-group-two.onrender.com/api/expenses';
 
   constructor(private http: HttpClient) {}
 
