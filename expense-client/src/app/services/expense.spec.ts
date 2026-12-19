@@ -53,7 +53,7 @@ describe('Expense', () => {
   it('should retrieve expense summaries from the API', () => {
     service.getExpenseSummary().subscribe();
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/summary');
+    const request = httpTestingController.expectOne('/api/expenses/summary');
 
     expect(request.request.method).toBe('GET');
 
@@ -67,7 +67,7 @@ describe('Expense', () => {
       expect(summary.length).toBe(3);
     });
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/summary');
+    const request = httpTestingController.expectOne('/api/expenses/summary');
 
     request.flush(expectedSummary);
   });
@@ -83,7 +83,7 @@ describe('Expense', () => {
       },
     });
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/summary');
+    const request = httpTestingController.expectOne('/api/expenses/summary');
 
     request.flush({ message: 'Database unavailable' }, { status: 500, statusText: 'Server Error' });
   });
@@ -92,7 +92,7 @@ describe('Expense', () => {
   it('should retrieve an expense by ID from the API', () => {
     service.getExpenseById('1').subscribe();
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
+    const request = httpTestingController.expectOne('/api/expenses/1');
 
     expect(request.request.method).toBe('GET');
 
@@ -106,7 +106,7 @@ describe('Expense', () => {
       expect(expense.description).toBe('Groceries');
     });
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
+    const request = httpTestingController.expectOne('/api/expenses/1');
 
     request.flush(expectedExpense);
   });
@@ -122,7 +122,7 @@ describe('Expense', () => {
       },
     });
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
+    const request = httpTestingController.expectOne('/api/expenses/1');
 
     request.flush({ message: "ID wasn't found" }, { status: 404, statusText: 'Not Found' });
   });
@@ -131,7 +131,7 @@ describe('Expense', () => {
   it('should send a DELETE request for an expense by ID', () => {
     service.deleteExpense('1').subscribe();
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
+    const request = httpTestingController.expectOne('/api/expenses/1');
 
     expect(request.request.method).toBe('DELETE');
 
@@ -149,7 +149,7 @@ describe('Expense', () => {
       },
     });
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/1');
+    const request = httpTestingController.expectOne('/api/expenses/1');
 
     request.flush({ message: 'Database unavailable' }, { status: 500, statusText: 'Server Error' });
   });
@@ -165,7 +165,7 @@ describe('Expense', () => {
       },
     });
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/expenses/999');
+    const request = httpTestingController.expectOne('/api/expenses/999');
 
     request.flush({ message: 'Expense not found' }, { status: 404, statusText: 'Not Found' });
   });

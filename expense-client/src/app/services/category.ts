@@ -16,7 +16,7 @@ import { Category as CategoryModel } from '../models/category-model';
 })
 export class Category {
   // Base URL for category-related API endpoints
-  private apiUrl = 'http://localhost:3000/api/categories';
+  private apiUrl = '/api/categories';
 
   constructor(private http: HttpClient) {}
 

@@ -37,7 +37,7 @@ describe('Category', () => {
     service.deleteCategory('650c1f1e1c9d440000a1b1c1').subscribe();
 
     const request = httpTestingController.expectOne(
-      'http://localhost:3000/api/categories/650c1f1e1c9d440000a1b1c1',
+      '/api/categories/650c1f1e1c9d440000a1b1c1',
     );
 
     expect(request.request.method).toBe('DELETE');
@@ -57,7 +57,7 @@ describe('Category', () => {
     });
 
     const request = httpTestingController.expectOne(
-      'http://localhost:3000/api/categories/650c1f1e1c9d440000a1b1c1',
+      '/api/categories/650c1f1e1c9d440000a1b1c1',
     );
 
     request.flush({ message: 'Database unavailable' }, { status: 500, statusText: 'Server Error' });
@@ -74,7 +74,7 @@ describe('Category', () => {
       },
     });
 
-    const request = httpTestingController.expectOne('http://localhost:3000/api/categories/999');
+    const request = httpTestingController.expectOne('/api/categories/999');
 
     request.flush({ message: 'Category not found' }, { status: 404, statusText: 'Not Found' });
   });

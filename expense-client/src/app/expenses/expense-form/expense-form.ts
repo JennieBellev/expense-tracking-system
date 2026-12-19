@@ -67,7 +67,7 @@ export class ExpenseForm implements OnInit {
   });
 
   ngOnInit(): void {
-    this.http?.get<CategoryOption[]>('http://localhost:3000/api/categories').subscribe({
+    this.http?.get<CategoryOption[]>('/api/categories').subscribe({
       next: (data) => {
         if (data.length > 0) {
           this.categories = data;

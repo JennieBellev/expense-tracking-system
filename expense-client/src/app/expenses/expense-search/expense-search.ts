@@ -40,7 +40,7 @@ export class ExpenseSearch implements OnInit {
   constructor(private expenseService: Expense) {}
 
   ngOnInit(): void {
-    this.http?.get<CategoryOption[]>('http://localhost:3000/api/categories').subscribe({
+    this.http?.get<CategoryOption[]>('/api/categories').subscribe({
       next: (data) => this.categories.set(data),
       error: () => {},
     });

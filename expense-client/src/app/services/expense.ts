@@ -31,7 +31,7 @@ export interface CreatedExpense extends CreateExpense {
 })
 export class Expense {
   // Base URL for expense-related API endpoints
-  private apiUrl = 'http://localhost:3000/api/expenses';
+  private apiUrl = '/api/expenses';
 
   constructor(private http: HttpClient) {}
 
